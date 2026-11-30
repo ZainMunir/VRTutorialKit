@@ -12,6 +12,8 @@ namespace ECDA.VRTutorialKit
         [SerializeField] private XRBaseInteractable prefab;
         [Tooltip("Fill the socket every time this component is enabled, if the socket is empty.")]
         [SerializeField] private bool fillOnEnable = true;
+        [Tooltip("Destroy the spawned item when this component is disabled, so it doesn't outlive the step that owns the socket.")]
+        [SerializeField] private bool destroyOnDisable;
         private XRSocketInteractor socket;
         private XRBaseInteractable m_Placing;
         private bool m_Started;
@@ -36,6 +38,15 @@ namespace ECDA.VRTutorialKit
         {
             if (m_Started && fillOnEnable)
                 Fill();
+        }
+
+        private void OnDisable()
+        {
+            if (destroyOnDisable && SpawnedItem != null)
+            {
+                Destroy(SpawnedItem.gameObject);
+                SpawnedItem = null;
+            }
         }
 
         [ContextMenu("Fill")]

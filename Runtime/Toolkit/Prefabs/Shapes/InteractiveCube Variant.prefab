@@ -735,6 +735,10 @@ PrefabInstance:
       propertyPath: fillOnEnable
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8694961765370014934, guid: 37b620fce7a8822459a1794ecc78f023, type: 3}
+      propertyPath: destroyOnDisable
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

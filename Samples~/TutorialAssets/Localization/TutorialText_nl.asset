@@ -395,10 +395,15 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 82387222144774144
-    m_Localized: Terwijl je een voorwerp vasthoudt, kun je je andere hand gebruiken
+    m_Localized: 'Terwijl je een voorwerp vasthoudt, kun je je andere hand gebruiken
       om er iets mee te doen. Pak de kubus op, draai hem om de knop op de achterkant
       te vinden en druk erop om de lade te openen. Vervang de grijze bol in de lade
-      door de gele, en druk dan nogmaals op de knop om de lade te sluiten.
+      door de gele, en druk dan nogmaals op de knop om de lade te sluiten. Leg de
+      grijze bol op het rode platform.
+
+      
+
+'
     m_Metadata:
       m_Items: []
   references:

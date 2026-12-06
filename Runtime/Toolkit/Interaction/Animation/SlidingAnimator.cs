@@ -32,7 +32,7 @@ namespace ECDA.VRTutorialKit
             }
             else
             {
-                Debug.LogWarning("No Renderer found on drawer. Using default length of 1 unit.");
+                Debug.LogWarning($"[SlidingAnimator] No renderer on '{name}'; using a length of 1.", this);
             }
             openPosition = closedPosition + openDirection.normalized * (length * openFraction);
         }

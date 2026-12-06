@@ -8,8 +8,8 @@ namespace ECDA.VRTutorialKit
     public class SceneTransitionController : SingletonBehaviour<SceneTransitionController>
     {
         public FadeScreen fadeScreen;
-        [SerializeField] private bool _isTransitioning = false;
-        public bool IsTransitioning => _isTransitioning;
+        private bool isTransitioning;
+        public bool IsTransitioning => isTransitioning;
 
         protected override bool PersistAcrossScenes => true;
 
@@ -23,13 +23,13 @@ namespace ECDA.VRTutorialKit
 
         public void GoToScene(string sceneName)
         {
-            if (_isTransitioning) return;
+            if (isTransitioning) return;
             StartCoroutine(GoToSceneRoutine(sceneName));
         }
 
         IEnumerator GoToSceneRoutine(string sceneName)
         {
-            _isTransitioning = true;
+            isTransitioning = true;
 
             try
             {
@@ -60,7 +60,7 @@ namespace ECDA.VRTutorialKit
             }
             finally
             {
-                _isTransitioning = false;
+                isTransitioning = false;
             }
         }
 
@@ -73,7 +73,7 @@ namespace ECDA.VRTutorialKit
 
             if (spawnPoint == null || xrOrigin == null)
             {
-                Debug.LogWarning("Alignment failed: SpawnPoint or XR Origin missing in new scene.");
+                Debug.LogWarning("[SceneTransitionController] Alignment failed: spawn point or XR Origin missing in the new scene.", this);
                 return;
             }
 

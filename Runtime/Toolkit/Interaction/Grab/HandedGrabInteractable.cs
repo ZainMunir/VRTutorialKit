@@ -28,8 +28,8 @@ namespace ECDA.VRTutorialKit
                  "transform is moved, so Scene view / Inspector edits apply immediately.")]
         [SerializeField] bool liveAttachTuning = true;
 
-        readonly List<IXRGrabTransformer> _transformerBuffer = new List<IXRGrabTransformer>();
-        Transform _activeAttach;
+        readonly List<IXRGrabTransformer> transformerBuffer = new List<IXRGrabTransformer>();
+        Transform activeAttach;
 #endif
 
         /// <summary>
@@ -91,20 +91,20 @@ namespace ECDA.VRTutorialKit
 
             // Resolved after the base call so any dynamic attach transform created for this
             // interactor is the one that gets tuned.
-            _activeAttach = GetAttachTransform(args.interactorObject);
-            if (_activeAttach != null)
-                _activeAttach.hasChanged = false;
+            activeAttach = GetAttachTransform(args.interactorObject);
+            if (activeAttach != null)
+                activeAttach.hasChanged = false;
         }
 
         void Update()
         {
-            if (!liveAttachTuning || !isSelected || _activeAttach == null)
+            if (!liveAttachTuning || !isSelected || activeAttach == null)
                 return;
 
-            if (!_activeAttach.hasChanged)
+            if (!activeAttach.hasChanged)
                 return;
 
-            _activeAttach.hasChanged = false;
+            activeAttach.hasChanged = false;
             RefreshGrabOffset();
         }
 
@@ -120,21 +120,21 @@ namespace ECDA.VRTutorialKit
 
             var useMultiple = interactorsSelecting.Count > 1 && multipleGrabTransformersCount > 0;
 
-            _transformerBuffer.Clear();
+            transformerBuffer.Clear();
             if (useMultiple)
-                GetMultipleGrabTransformers(_transformerBuffer);
+                GetMultipleGrabTransformers(transformerBuffer);
             else
-                GetSingleGrabTransformers(_transformerBuffer);
+                GetSingleGrabTransformers(transformerBuffer);
 
-            if (_transformerBuffer.Count == 0)
+            if (transformerBuffer.Count == 0)
             {
                 ForceRegrab();
                 return;
             }
 
-            for (var i = 0; i < _transformerBuffer.Count; i++)
+            for (var i = 0; i < transformerBuffer.Count; i++)
             {
-                var transformer = _transformerBuffer[i];
+                var transformer = transformerBuffer[i];
                 if (useMultiple)
                 {
                     RemoveMultipleGrabTransformer(transformer);
@@ -167,7 +167,7 @@ namespace ECDA.VRTutorialKit
 
             var text = sb.ToString();
             GUIUtility.systemCopyBuffer = text;
-            Debug.Log($"{name} attach poses:\n{text}", this);
+            Debug.Log($"[HandedGrabInteractable] '{name}' attach poses:\n{text}", this);
         }
 
         static void AppendPose(StringBuilder sb, string label, Transform t)

@@ -15,8 +15,8 @@ namespace ECDA.VRTutorialKit
         [Tooltip("Destroy the spawned item when this component is disabled, so it doesn't outlive the step that owns the socket.")]
         [SerializeField] private bool destroyOnDisable;
         private XRSocketInteractor socket;
-        private XRBaseInteractable m_Placing;
-        private bool m_Started;
+        private XRBaseInteractable placing;
+        private bool started;
         public XRBaseInteractable SpawnedItem { get; private set; }
 
         private void Awake()
@@ -29,14 +29,14 @@ namespace ECDA.VRTutorialKit
 
         private void Start()
         {
-            m_Started = true;
+            started = true;
             if (fillOnEnable)
                 Fill();
         }
 
         private void OnEnable()
         {
-            if (m_Started && fillOnEnable)
+            if (started && fillOnEnable)
                 Fill();
         }
 
@@ -60,14 +60,14 @@ namespace ECDA.VRTutorialKit
             Transform attach = socket.attachTransform != null ? socket.attachTransform : transform;
             SpawnedItem = Instantiate(source, attach.position, attach.rotation);
 
-            m_Placing = SpawnedItem;
+            placing = SpawnedItem;
             socket.interactionManager.SelectEnter((IXRSelectInteractor)socket, (IXRSelectInteractable)SpawnedItem);
-            m_Placing = null;
+            placing = null;
         }
 
         public bool IsPlacing(IXRSelectInteractable item)
         {
-            return m_Placing != null && ReferenceEquals(m_Placing, item);
+            return placing != null && ReferenceEquals(placing, item);
         }
     }
 }

@@ -19,7 +19,7 @@ namespace ECDA.VRTutorialKit
         {
             if (interactor == null || driver == null)
             {
-                Debug.LogWarning($"{nameof(HandGripBinder)} on '{name}' is missing an interactor or driver reference.", this);
+                Debug.LogWarning($"[HandGripBinder] '{name}' is missing an interactor or driver reference.", this);
                 return;
             }
 

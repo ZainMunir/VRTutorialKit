@@ -18,7 +18,7 @@ namespace ECDA.VRTutorialKit
         public UnityEvent<IXRInteractable> onValidExit;
         public UnityEvent<GameObject> onObjectSocketed;
         public UnityEvent<GameObject> onObjectRemoved;
-        private XRSocketInteractor m_SocketInteractor;
+        private XRSocketInteractor socketInteractor;
         public bool canProcess => isActiveAndEnabled;
         public IXRSelectInteractable SocketedInteractable { get; private set; }
         public GameObject SocketedObject
@@ -34,43 +34,43 @@ namespace ECDA.VRTutorialKit
 
         void Awake()
         {
-            m_SocketInteractor = GetComponent<XRSocketInteractor>();
+            socketInteractor = GetComponent<XRSocketInteractor>();
 
-            if (m_SocketInteractor != null)
+            if (socketInteractor != null)
             {
-                m_SocketInteractor.selectFilters.Add(this);
-                m_SocketInteractor.hoverFilters.Add(this);
+                socketInteractor.selectFilters.Add(this);
+                socketInteractor.hoverFilters.Add(this);
             }
         }
 
         void OnDestroy()
         {
-            if (m_SocketInteractor != null)
+            if (socketInteractor != null)
             {
-                m_SocketInteractor.selectFilters.Remove(this);
-                m_SocketInteractor.hoverFilters.Remove(this);
+                socketInteractor.selectFilters.Remove(this);
+                socketInteractor.hoverFilters.Remove(this);
             }
         }
 
         void OnEnable()
         {
-            if (m_SocketInteractor == null)
+            if (socketInteractor == null)
                 return;
 
-            m_SocketInteractor.selectEntered.AddListener(OnSelectEntered);
-            m_SocketInteractor.selectExited.AddListener(OnSelectExited);
+            socketInteractor.selectEntered.AddListener(OnSelectEntered);
+            socketInteractor.selectExited.AddListener(OnSelectExited);
 
-            var held = m_SocketInteractor.interactablesSelected;
+            var held = socketInteractor.interactablesSelected;
             SocketedInteractable = held.Count > 0 ? held[0] : null;
         }
 
         void OnDisable()
         {
-            if (m_SocketInteractor == null)
+            if (socketInteractor == null)
                 return;
 
-            m_SocketInteractor.selectEntered.RemoveListener(OnSelectEntered);
-            m_SocketInteractor.selectExited.RemoveListener(OnSelectExited);
+            socketInteractor.selectEntered.RemoveListener(OnSelectEntered);
+            socketInteractor.selectExited.RemoveListener(OnSelectExited);
         }
 
         void OnSelectEntered(SelectEnterEventArgs args)

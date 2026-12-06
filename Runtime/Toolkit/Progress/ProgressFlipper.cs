@@ -8,7 +8,7 @@ namespace ECDA.VRTutorialKit
         public float Progress => progress;
         public void FlipProgress()
         {
-            Debug.Log($"Flipping progress from {progress} to {1f - progress}");
+            Debug.Log($"[ProgressFlipper] '{name}' flipping progress from {progress} to {1f - progress}.", this);
             progress = 1f - progress;
         }
     }

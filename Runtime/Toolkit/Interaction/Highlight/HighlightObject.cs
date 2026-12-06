@@ -10,12 +10,12 @@ namespace ECDA.VRTutorialKit
         [SerializeField, Range(0f, 20f)] private float outlineWidth = 10f;
         [SerializeField] private bool startHighlighted = false;
         [SerializeField] private int highlightDelaySeconds = 1;
-        private SimpleOutline m_SimpleOutline;
+        private SimpleOutline outline;
 
         private void Awake()
         {
-            m_SimpleOutline = GetComponent<SimpleOutline>() ?? gameObject.AddComponent<SimpleOutline>();
-            m_SimpleOutline.UpdateProperties(highlightColor, outlineWidth);
+            outline = GetComponent<SimpleOutline>() ?? gameObject.AddComponent<SimpleOutline>();
+            outline.UpdateProperties(highlightColor, outlineWidth);
         }
 
         private void Start()
@@ -26,8 +26,8 @@ namespace ECDA.VRTutorialKit
 
         private void OnValidate()
         {
-            if (m_SimpleOutline != null)
-                m_SimpleOutline.UpdateProperties(highlightColor, outlineWidth);
+            if (outline != null)
+                outline.UpdateProperties(highlightColor, outlineWidth);
         }
 
         private IEnumerator WaitAndExecute(Action action, int delay)
@@ -37,8 +37,8 @@ namespace ECDA.VRTutorialKit
         }
 
         [ContextMenu("Highlight Object")]
-        public void Highlight() => m_SimpleOutline.SetOutlineActive(true);
+        public void Highlight() => outline.SetOutlineActive(true);
         [ContextMenu("Unhighlight Object")]
-        public void Unhighlight() => m_SimpleOutline.SetOutlineActive(false);
+        public void Unhighlight() => outline.SetOutlineActive(false);
     }
 }

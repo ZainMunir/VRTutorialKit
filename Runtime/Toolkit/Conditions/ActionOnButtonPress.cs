@@ -1,48 +1,53 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 namespace ECDA.VRTutorialKit
 {
-    public class ActionOnButtonPress : MonoBehaviour
+    public class ActionOnButtonPress : ConditionSourceBase
     {
         [SerializeField] private List<InputActionReference> buttonsToWatch = new List<InputActionReference>();
-        public UnityEvent onButtonPressed;
 
         public static event Action<ActionOnButtonPress, string> AnyButtonPressed;
 
-        void OnEnable()
+        private int held;
+
+        private void OnEnable()
         {
             foreach (var button in buttonsToWatch)
             {
+                if (button == null) continue;
                 button.action.performed += OnButtonPressed;
+                button.action.canceled += OnButtonReleased;
                 button.action.Enable();
             }
         }
 
-        void OnDisable()
+        private void OnDisable()
         {
             foreach (var button in buttonsToWatch)
             {
+                if (button == null) continue;
                 button.action.performed -= OnButtonPressed;
+                button.action.canceled -= OnButtonReleased;
             }
+            held = 0;
+            SetConditionState(false);
         }
 
-        void OnButtonPressed(InputAction.CallbackContext context)
+        private void OnButtonPressed(InputAction.CallbackContext context)
         {
-            onButtonPressed.Invoke();
+            held++;
+            SetConditionState(true);
+            InvokeConditionAction();
             AnyButtonPressed?.Invoke(this, context.action.name);
         }
 
-        void OnDestroy()
+        private void OnButtonReleased(InputAction.CallbackContext context)
         {
-            foreach (var button in buttonsToWatch)
-            {
-                button.action.performed -= OnButtonPressed;
-            }
+            held = Mathf.Max(0, held - 1);
+            if (held == 0) SetConditionState(false);
         }
-
     }
 }

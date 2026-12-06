@@ -115,7 +115,7 @@ namespace ECDA.VRTutorialKit.EditorTools
             var source = picked as GameObject ?? (picked as Component)?.gameObject;
             if (source == null)
             {
-                Debug.LogWarning($"{picked.name} does not implement {RequiredType.Name}.", picked);
+                Debug.LogWarning($"[RequireInterfaceDrawer] {picked.name} does not implement {RequiredType.Name}.", picked);
                 return;
             }
 
@@ -133,7 +133,7 @@ namespace ECDA.VRTutorialKit.EditorTools
             switch (candidates.Count)
             {
                 case 0:
-                    Debug.LogWarning($"{source.name} has no component implementing {RequiredType.Name}.", source);
+                    Debug.LogWarning($"[RequireInterfaceDrawer] {source.name} has no component implementing {RequiredType.Name}.", source);
                     break;
                 case 1:
                     property.objectReferenceValue = candidates[0];

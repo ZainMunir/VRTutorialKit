@@ -108,7 +108,7 @@ namespace ECDA.VRTutorialKit
             {
                 if (conditionSources[index] == this)
                 {
-                    Debug.LogError($"{nameof(ActionOnAllConditions)} on {name} cannot include itself as a condition source.", this);
+                    Debug.LogError($"[ActionOnAllConditions] '{name}' cannot include itself as a condition source.", this);
                 }
             }
         }

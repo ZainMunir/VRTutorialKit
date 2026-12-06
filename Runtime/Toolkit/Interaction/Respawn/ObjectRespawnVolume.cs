@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -8,8 +9,8 @@ namespace ECDA.VRTutorialKit
     [RequireComponent(typeof(Collider))]
     public class ObjectRespawnVolume : MonoBehaviour
     {
-        [SerializeField] private float m_RespawnDelay = 3.0f;
-        private Dictionary<RespawnableObject, Coroutine> m_PendingRespawns = new Dictionary<RespawnableObject, Coroutine>();
+        [SerializeField, FormerlySerializedAs("m_RespawnDelay")] private float respawnDelay = 3.0f;
+        private Dictionary<RespawnableObject, Coroutine> pendingRespawns = new Dictionary<RespawnableObject, Coroutine>();
 
         [SerializeField] private TargetTag targetTag;
 
@@ -18,7 +19,7 @@ namespace ECDA.VRTutorialKit
             var col = GetComponent<Collider>();
             if (!col.isTrigger)
             {
-                Debug.LogWarning($"Collider on {name} is not a trigger. Setting isTrigger to true.", this);
+                Debug.LogWarning($"[ObjectRespawnVolume] Collider on '{name}' is not a trigger; setting isTrigger.", this);
                 col.isTrigger = true;
             }
         }
@@ -29,10 +30,10 @@ namespace ECDA.VRTutorialKit
             if (respawnable == null) return;
             if (respawnable.targetTag != targetTag) return;
 
-            if (m_PendingRespawns.TryGetValue(respawnable, out Coroutine routine))
+            if (pendingRespawns.TryGetValue(respawnable, out Coroutine routine))
             {
                 if (routine != null) StopCoroutine(routine);
-                m_PendingRespawns.Remove(respawnable);
+                pendingRespawns.Remove(respawnable);
             }
         }
 
@@ -44,10 +45,10 @@ namespace ECDA.VRTutorialKit
             // Only consider objects whose tag matches this volume's tag (including both null)
             if (respawnable.targetTag != targetTag) return;
 
-            if (!m_PendingRespawns.ContainsKey(respawnable))
+            if (!pendingRespawns.ContainsKey(respawnable))
             {
                 Coroutine routine = StartCoroutine(RespawnRoutine(respawnable));
-                m_PendingRespawns.Add(respawnable, routine);
+                pendingRespawns.Add(respawnable, routine);
             }
         }
 
@@ -58,7 +59,7 @@ namespace ECDA.VRTutorialKit
 
         private IEnumerator RespawnRoutine(RespawnableObject target)
         {
-            yield return new WaitForSeconds(m_RespawnDelay);
+            yield return new WaitForSeconds(respawnDelay);
 
             if (target != null)
             {
@@ -75,7 +76,7 @@ namespace ECDA.VRTutorialKit
                 target.Respawn(RespawnableObject.Cause.LeftVolume);
             }
 
-            m_PendingRespawns.Remove(target);
+            pendingRespawns.Remove(target);
         }
     }
 }

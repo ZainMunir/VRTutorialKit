@@ -10,7 +10,7 @@ namespace ECDA.VRTutorialKit
     public class InteractionHighlighter : MonoBehaviour
     {
         [SerializeField] private List<GameObject> linkedObjects = new List<GameObject>();
-        private XRBaseInteractable m_Interactable;
+        private XRBaseInteractable interactable;
 
         public List<GameObject> LinkedObjects
         {
@@ -19,7 +19,7 @@ namespace ECDA.VRTutorialKit
 
         public void UpdateLinkedObjects(List<GameObject> newList)
         {
-            if (m_Interactable == null || !m_Interactable.isSelected)
+            if (interactable == null || !interactable.isSelected)
             {
                 linkedObjects = newList;
                 return;
@@ -45,24 +45,24 @@ namespace ECDA.VRTutorialKit
 
         private void Awake()
         {
-            m_Interactable = GetComponent<XRBaseInteractable>();
+            interactable = GetComponent<XRBaseInteractable>();
         }
 
         private void OnEnable()
         {
-            if (m_Interactable != null)
+            if (interactable != null)
             {
-                m_Interactable.selectEntered.AddListener(OnSelectEntered);
-                m_Interactable.selectExited.AddListener(OnSelectExited);
+                interactable.selectEntered.AddListener(OnSelectEntered);
+                interactable.selectExited.AddListener(OnSelectExited);
             }
         }
 
         private void OnDisable()
         {
-            if (m_Interactable != null)
+            if (interactable != null)
             {
-                m_Interactable.selectEntered.RemoveListener(OnSelectEntered);
-                m_Interactable.selectExited.RemoveListener(OnSelectExited);
+                interactable.selectEntered.RemoveListener(OnSelectEntered);
+                interactable.selectExited.RemoveListener(OnSelectExited);
             }
         }
 

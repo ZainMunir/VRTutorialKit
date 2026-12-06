@@ -21,7 +21,7 @@ namespace ECDA.VRTutorialKit
         [SerializeField, UnityLayer] private string notGrabbablePhysicsLayer = "Ignore Raycast";
         [SerializeField] private bool disableCollisionsWhileSocketed = true;
         public UnityEvent<bool> onGrabbableChanged;
-        private Rigidbody m_Rigidbody;
+        private Rigidbody body;
         public XRGrabInteractable GrabInteractable => grabInteractable;
         public bool IsGrabbable => grabbable;
         public bool IsSocketed
@@ -53,7 +53,7 @@ namespace ECDA.VRTutorialKit
         private void Awake()
         {
             grabInteractable = GetComponent<XRGrabInteractable>();
-            m_Rigidbody = GetComponent<Rigidbody>();
+            body = GetComponent<Rigidbody>();
 
             Apply();
         }
@@ -117,10 +117,10 @@ namespace ECDA.VRTutorialKit
 
         private void ApplyCollisions()
         {
-            if (!disableCollisionsWhileSocketed || m_Rigidbody == null)
+            if (!disableCollisionsWhileSocketed || body == null)
                 return;
 
-            m_Rigidbody.detectCollisions = grabbable || !IsSocketed;
+            body.detectCollisions = grabbable || !IsSocketed;
         }
 
         private void HandleSelectEntered(SelectEnterEventArgs args)

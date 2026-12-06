@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 namespace ECDA.VRTutorialKit
 {
@@ -11,7 +12,7 @@ namespace ECDA.VRTutorialKit
 
         public static event Action<ConditionSourceBase, bool> AnyConditionStateChanged;
 
-        public UnityEvent onAction;
+        [FormerlySerializedAs("onButtonPressed")] public UnityEvent onAction;
         [SerializeField] protected bool triggerOnce = false;
         protected bool hasTriggered = false;
 

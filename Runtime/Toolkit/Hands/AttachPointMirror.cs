@@ -55,13 +55,13 @@ namespace ECDA.VRTutorialKit
         {
             if (source == null || destination == null)
             {
-                Debug.LogWarning($"{name}: assign both left and right attach transforms before mirroring.", this);
+                Debug.LogWarning($"[AttachPointMirror] '{name}': assign both left and right attach transforms before mirroring.", this);
                 return;
             }
 
             if (source == destination)
             {
-                Debug.LogWarning($"{name}: left and right attach reference the same transform.", this);
+                Debug.LogWarning($"[AttachPointMirror] '{name}': left and right attach reference the same transform.", this);
                 return;
             }
 

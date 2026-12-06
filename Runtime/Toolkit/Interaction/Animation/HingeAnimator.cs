@@ -37,7 +37,7 @@ namespace ECDA.VRTutorialKit
                 hinge = transform.parent;
                 if (hinge == null)
                 {
-                    Debug.LogError("No parent found to use as hinge.");
+                    Debug.LogError($"[HingeAnimator] '{name}' has no parent to use as hinge.", this);
                 }
             }
         }
@@ -47,7 +47,7 @@ namespace ECDA.VRTutorialKit
             pivot = hinge != null ? hinge : transform.parent;
             if (pivot == null)
             {
-                Debug.LogError("No hinge assigned and no parent found to use as hinge.");
+                Debug.LogError($"[HingeAnimator] '{name}' has no hinge assigned and no parent to use as hinge.", this);
                 return false;
             }
 

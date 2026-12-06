@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.Events;
 
 namespace ECDA.VRTutorialKit
@@ -11,50 +12,50 @@ namespace ECDA.VRTutorialKit
 
         public static event Action<RespawnableObject, Cause> AnyRespawned;
 
-        [SerializeField] private Transform m_SpawnPointOverride;
-        [SerializeField] private bool m_FollowSpawnPoint;
-        [SerializeField] private bool m_ResetScale;
-        private Vector3 m_SpawnPosition;
-        private Quaternion m_SpawnRotation;
-        private Vector3 m_SpawnScale;
-        private Rigidbody m_Rigidbody;
+        [SerializeField, FormerlySerializedAs("m_SpawnPointOverride")] private Transform spawnPointOverride;
+        [SerializeField, FormerlySerializedAs("m_FollowSpawnPoint")] private bool followSpawnPoint;
+        [SerializeField, FormerlySerializedAs("m_ResetScale")] private bool resetScale;
+        private Vector3 spawnPosition;
+        private Quaternion spawnRotation;
+        private Vector3 spawnScale;
+        private Rigidbody body;
         public TargetTag targetTag;
 
         public UnityEvent onRespawn;
 
-        private bool FollowsSpawnPoint => m_FollowSpawnPoint && m_SpawnPointOverride != null;
-        public Vector3 SpawnPosition => FollowsSpawnPoint ? m_SpawnPointOverride.position : m_SpawnPosition;
-        public Quaternion SpawnRotation => FollowsSpawnPoint ? m_SpawnPointOverride.rotation : m_SpawnRotation;
+        private bool FollowsSpawnPoint => followSpawnPoint && spawnPointOverride != null;
+        public Vector3 SpawnPosition => FollowsSpawnPoint ? spawnPointOverride.position : spawnPosition;
+        public Quaternion SpawnRotation => FollowsSpawnPoint ? spawnPointOverride.rotation : spawnRotation;
 
         private void Awake()
         {
-            m_Rigidbody = GetComponent<Rigidbody>();
+            body = GetComponent<Rigidbody>();
         }
 
         private void Start()
         {
-            if (m_SpawnPointOverride != null)
+            if (spawnPointOverride != null)
             {
-                m_SpawnPosition = m_SpawnPointOverride.position;
-                m_SpawnRotation = m_SpawnPointOverride.rotation;
+                spawnPosition = spawnPointOverride.position;
+                spawnRotation = spawnPointOverride.rotation;
             }
             else
             {
-                m_SpawnPosition = transform.position;
-                m_SpawnRotation = transform.rotation;
+                spawnPosition = transform.position;
+                spawnRotation = transform.rotation;
             }
 
-            m_SpawnScale = transform.localScale;
+            spawnScale = transform.localScale;
         }
 
         public void SetSpawnPoint(Transform spawnPoint)
         {
-            m_SpawnPointOverride = spawnPoint;
+            spawnPointOverride = spawnPoint;
 
             if (spawnPoint != null)
             {
-                m_SpawnPosition = spawnPoint.position;
-                m_SpawnRotation = spawnPoint.rotation;
+                spawnPosition = spawnPoint.position;
+                spawnRotation = spawnPoint.rotation;
             }
         }
 
@@ -63,17 +64,17 @@ namespace ECDA.VRTutorialKit
         public void Respawn(Cause cause)
         {
             // Reset Physics
-            if (m_Rigidbody != null && !m_Rigidbody.isKinematic)
+            if (body != null && !body.isKinematic)
             {
-                m_Rigidbody.linearVelocity = Vector3.zero;
-                m_Rigidbody.angularVelocity = Vector3.zero;
+                body.linearVelocity = Vector3.zero;
+                body.angularVelocity = Vector3.zero;
             }
 
             // Teleport
             transform.SetPositionAndRotation(SpawnPosition, SpawnRotation);
 
-            if (m_ResetScale)
-                transform.localScale = m_SpawnScale;
+            if (resetScale)
+                transform.localScale = spawnScale;
 
             onRespawn?.Invoke();
             AnyRespawned?.Invoke(this, cause);

@@ -1,19 +1,20 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 namespace ECDA.VRTutorialKit
 {
     public class ToggleAction : MonoBehaviour
     {
-        public UnityEvent actionOne;
-        public UnityEvent actionTwo;
+        [FormerlySerializedAs("actionOne")] public UnityEvent onFirst;
+        [FormerlySerializedAs("actionTwo")] public UnityEvent onSecond;
         [SerializeField] private int index = 0;
 
         public void DoAction()
         {
             if (index == 0)
-                actionOne?.Invoke();
-            else actionTwo?.Invoke();
+                onFirst?.Invoke();
+            else onSecond?.Invoke();
             index = (index + 1) % 2;
         }
     }

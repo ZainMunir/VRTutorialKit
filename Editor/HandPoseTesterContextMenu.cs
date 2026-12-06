@@ -59,7 +59,7 @@ namespace ECDA.VRTutorialKit.EditorTools
                 if (property == null || property.propertyType != SerializedPropertyType.Float)
                 {
                     Debug.LogError(
-                        $"HandPoseTester has no float field '{CurlFields[i]}'. " +
+                        $"[HandPoseTesterContextMenu] HandPoseTester has no float field '{CurlFields[i]}'. " +
                         "Update CurlFields in HandPoseTesterContextMenu.", tester);
                     return;
                 }
@@ -88,7 +88,7 @@ namespace ECDA.VRTutorialKit.EditorTools
                 if (property == null || property.propertyType != SerializedPropertyType.Float)
                 {
                     Debug.LogError(
-                        $"HandPose has no float field '{CurlFields[i]}'. " +
+                        $"[HandPoseTesterContextMenu] HandPose has no float field '{CurlFields[i]}'. " +
                         "Update CurlFields in HandPoseTesterContextMenu.", pose);
                     return;
                 }
@@ -108,7 +108,7 @@ namespace ECDA.VRTutorialKit.EditorTools
             Selection.activeObject = pose;
 
             Debug.Log(
-                $"{(existing == null ? "Created" : "Updated")} hand pose at '{path}' " +
+                $"[HandPoseTesterContextMenu] {(existing == null ? "Created" : "Updated")} hand pose at '{path}' " +
                 $"(index {curls[0]:F3}, middle {curls[1]:F3}, ring {curls[2]:F3}, " +
                 $"pinky {curls[3]:F3}, thumb {curls[4]:F3}).", pose);
         }
@@ -140,7 +140,7 @@ namespace ECDA.VRTutorialKit.EditorTools
                 if (property == null || property.propertyType != SerializedPropertyType.Float)
                 {
                     Debug.LogError(
-                        $"HandPoseTester has no float field '{CurlFields[i]}'. " +
+                        $"[HandPoseTesterContextMenu] HandPoseTester has no float field '{CurlFields[i]}'. " +
                         "Update CurlFields in HandPoseTesterContextMenu.", tester);
                     return;
                 }
@@ -153,7 +153,7 @@ namespace ECDA.VRTutorialKit.EditorTools
 
             testerObject.ApplyModifiedProperties();
 
-            Debug.Log($"Loaded '{pose.name}' into the sliders and cleared Pose Preview.", tester);
+            Debug.Log($"[HandPoseTesterContextMenu] Loaded '{pose.name}' into the sliders and cleared Pose Preview.", tester);
         }
 
         [MenuItem(LoadMenuPath, true)]

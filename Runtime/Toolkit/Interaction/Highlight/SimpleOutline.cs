@@ -30,7 +30,7 @@ namespace ECDA.VRTutorialKit
 
             reportedMissingLayer = true;
             Debug.LogError(
-                $"{nameof(SimpleOutline)}: this project has no \"{OutlineLayerName}\" layer, so outlines are disabled. " +
+                $"[SimpleOutline] This project has no \"{OutlineLayerName}\" layer, so outlines are disabled. " +
                 $"Add it under Project Settings > Tags and Layers, and add the Outline Fill and Outline Mask " +
                 $"renderer features to the active renderer.", this);
         }

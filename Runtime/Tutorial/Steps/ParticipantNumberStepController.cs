@@ -26,7 +26,7 @@ namespace ECDA.VRTutorialKit
             }
             else
             {
-                Debug.LogError("ParticipantProfile instance not found; the participant number was not recorded.");
+                Debug.LogError("[ParticipantNumberStepController] No ParticipantProfile in the scene; the participant number was not recorded.", this);
             }
 
             beat.Complete();

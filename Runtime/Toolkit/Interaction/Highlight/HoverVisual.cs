@@ -13,9 +13,9 @@ namespace ECDA.VRTutorialKit
             public Color originalColor;
         }
 
-        private Renderer[] _renderers = new Renderer[0];
-        private readonly List<BrightenedMaterial> _brightened = new List<BrightenedMaterial>();
-        private bool _isHovered;
+        private Renderer[] renderers = new Renderer[0];
+        private readonly List<BrightenedMaterial> brightened = new List<BrightenedMaterial>();
+        private bool isHovered;
 
         [SerializeField] private GameObject gameObjectsToHighlightRoot;
 
@@ -25,22 +25,22 @@ namespace ECDA.VRTutorialKit
             {
                 gameObjectsToHighlightRoot = this.gameObject;
             }
-            _renderers = gameObjectsToHighlightRoot.GetComponentsInChildren<Renderer>();
+            renderers = gameObjectsToHighlightRoot.GetComponentsInChildren<Renderer>();
         }
 
-        public void SetHover(bool isHovered)
+        public void SetHover(bool hovered)
         {
-            if (_isHovered == isHovered) return;
-            _isHovered = isHovered;
+            if (isHovered == hovered) return;
+            isHovered = hovered;
 
-            if (isHovered) Brighten();
+            if (hovered) Brighten();
             else Restore();
         }
 
         private void Brighten()
         {
-            _brightened.Clear();
-            foreach (var renderer in _renderers)
+            brightened.Clear();
+            foreach (var renderer in renderers)
             {
                 if (renderer == null) continue;
 
@@ -50,7 +50,7 @@ namespace ECDA.VRTutorialKit
                     var mat = materials[i];
                     if (!mat.HasProperty("_Color") || mat.name.Contains("Outline")) continue;  // Skip outline materials
 
-                    _brightened.Add(new BrightenedMaterial
+                    brightened.Add(new BrightenedMaterial
                     {
                         renderer = renderer,
                         index = i,
@@ -65,7 +65,7 @@ namespace ECDA.VRTutorialKit
         // Skips any slot whose material was swapped while hovered, so the new material keeps its own color.
         private void Restore()
         {
-            foreach (var entry in _brightened)
+            foreach (var entry in brightened)
             {
                 if (entry.renderer == null) continue;
 
@@ -73,7 +73,7 @@ namespace ECDA.VRTutorialKit
                 if (entry.index < current.Length && current[entry.index] == entry.material)
                     entry.material.color = entry.originalColor;
             }
-            _brightened.Clear();
+            brightened.Clear();
         }
     }
 }

@@ -45,7 +45,7 @@ namespace ECDA.VRTutorialKit
 
         protected override void OnDuplicateDestroyed()
         {
-            Debug.Log($"[SessionLogger] A logger from an earlier scene is still running; the one in {gameObject.scene.name} is ignored.");
+            Debug.Log($"[SessionLogger] A logger from an earlier scene is still running; the one in {gameObject.scene.name} is ignored.", this);
         }
 
         protected override void OnDestroy()
@@ -68,7 +68,7 @@ namespace ECDA.VRTutorialKit
             var path = Path.Combine(SessionsDirectory, CurrentSessionId + ".jsonl");
             // No BOM: the first line must be plain JSON.
             writer = new StreamWriter(path, true, new UTF8Encoding(false)) { AutoFlush = true };
-            if (Application.isEditor) Debug.Log($"[SessionLogger] Writing to {Path.GetFullPath(path)}");
+            if (Application.isEditor) Debug.Log($"[SessionLogger] Writing to {Path.GetFullPath(path)}", this);
 
             var profile = ParticipantProfile.Instance;
             Log("session_start", new SessionInfo

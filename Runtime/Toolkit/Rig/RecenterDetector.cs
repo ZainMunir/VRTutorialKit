@@ -31,7 +31,7 @@ namespace ECDA.VRTutorialKit
             }
             else
             {
-                Debug.LogWarning("XRRecenterDetector: No XROrigin found in scene. Detection disabled.");
+                Debug.LogWarning("[RecenterDetector] No XROrigin in the scene; detection disabled.", this);
             }
         }
 
@@ -49,7 +49,7 @@ namespace ECDA.VRTutorialKit
             {
                 OnRecenterDetected?.Invoke();
                 AnyRecenterDetected?.Invoke(this, frameDelta);
-                Debug.Log("XR Recenter Detected!");
+                Debug.Log("[RecenterDetector] Recenter detected.", this);
             }
 
             lastLocalPos = currentLocalPos;

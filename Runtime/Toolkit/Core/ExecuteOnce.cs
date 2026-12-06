@@ -1,23 +1,24 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 namespace ECDA.VRTutorialKit
 {
     public class ExecuteOnce : MonoBehaviour
     {
         private bool hasExecuted = false;
-        public UnityEvent onActionExecuted;
+        [FormerlySerializedAs("onActionExecuted")] public UnityEvent onExecuted;
 
         public void Execute()
         {
             if (hasExecuted)
             {
-                Debug.LogWarning("ExecuteOnce: Attempted to execute action more than once. Ignoring.");
+                Debug.LogWarning($"[ExecuteOnce] '{name}' already executed; ignoring.", this);
                 return;
             }
 
             hasExecuted = true;
-            onActionExecuted?.Invoke();
+            onExecuted?.Invoke();
         }
 
         public void CancelAction()

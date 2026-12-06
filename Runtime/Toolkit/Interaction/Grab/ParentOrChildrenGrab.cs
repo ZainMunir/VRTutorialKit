@@ -33,19 +33,19 @@ namespace ECDA.VRTutorialKit
         private XRGrabInteractable parentInteractable;
         [SerializeField] private XRSocketInteractor[] sockets;
         public UnityEvent<bool> onParentGrabbableChanged;
-        private readonly List<IXRSelectInteractable> m_ItemBuffer = new List<IXRSelectInteractable>();
-        private readonly List<XRBaseInteractable> m_PendingRestore = new List<XRBaseInteractable>();
-        private bool m_Locked;
-        public bool ParentGrabbable => parentGrabbable && !m_Locked;
+        private readonly List<IXRSelectInteractable> itemBuffer = new List<IXRSelectInteractable>();
+        private readonly List<XRBaseInteractable> pendingRestore = new List<XRBaseInteractable>();
+        private bool locked;
+        public bool ParentGrabbable => parentGrabbable && !locked;
         public bool ChildrenFlag => childrenGrabbable switch
         {
             ChildrenGrabMode.Grabbable => true,
             ChildrenGrabMode.NotGrabbable => false,
             _ => !parentGrabbable
         };
-        public bool ChildrenGrabbable => ChildrenFlag && !m_Locked && (!requireParentHeld || IsParentHeld);
+        public bool ChildrenGrabbable => ChildrenFlag && !locked && (!requireParentHeld || IsParentHeld);
         public bool IsParentHeld => IsHeld(parentInteractable);
-        public bool IsLocked => m_Locked;
+        public bool IsLocked => locked;
         public bool canProcess => isActiveAndEnabled && gateInsertion;
 
         private void Reset()
@@ -113,10 +113,10 @@ namespace ECDA.VRTutorialKit
                     SetIgnoreParentCollisions(item as XRBaseInteractable, false);
             }
 
-            foreach (XRBaseInteractable item in m_PendingRestore)
+            foreach (XRBaseInteractable item in pendingRestore)
                 SetIgnoreParentCollisions(item, false);
 
-            m_PendingRestore.Clear();
+            pendingRestore.Clear();
         }
 
         private void Start()
@@ -127,14 +127,14 @@ namespace ECDA.VRTutorialKit
         // Restore only once the removed item has cleared the parent, so the two aren't pushed apart.
         private void FixedUpdate()
         {
-            for (int i = m_PendingRestore.Count - 1; i >= 0; i--)
+            for (int i = pendingRestore.Count - 1; i >= 0; i--)
             {
-                XRBaseInteractable item = m_PendingRestore[i];
+                XRBaseInteractable item = pendingRestore[i];
                 if (item != null && OverlapsParent(item))
                     continue;
 
                 SetIgnoreParentCollisions(item, false);
-                m_PendingRestore.RemoveAt(i);
+                pendingRestore.RemoveAt(i);
             }
         }
 
@@ -158,7 +158,7 @@ namespace ECDA.VRTutorialKit
 
         public void SetLocked(bool value)
         {
-            m_Locked = value;
+            locked = value;
             ApplyState();
         }
 
@@ -228,14 +228,14 @@ namespace ECDA.VRTutorialKit
                 if (socket == null)
                     continue;
 
-                m_ItemBuffer.Clear();
-                m_ItemBuffer.AddRange(socket.interactablesSelected);
+                itemBuffer.Clear();
+                itemBuffer.AddRange(socket.interactablesSelected);
 
-                foreach (IXRSelectInteractable item in m_ItemBuffer)
+                foreach (IXRSelectInteractable item in itemBuffer)
                     ApplyToItem(item, grabbable);
             }
 
-            m_ItemBuffer.Clear();
+            itemBuffer.Clear();
         }
 
         private void HandleParentSelectEntered(SelectEnterEventArgs args)
@@ -256,15 +256,15 @@ namespace ECDA.VRTutorialKit
 
             if (ignoreParentCollisions && args.interactableObject is XRBaseInteractable item)
             {
-                m_PendingRestore.Remove(item);
+                pendingRestore.Remove(item);
                 SetIgnoreParentCollisions(item, true);
             }
         }
 
         private void HandleItemUnsocketed(SelectExitEventArgs args)
         {
-            if (ignoreParentCollisions && args.interactableObject is XRBaseInteractable item && !m_PendingRestore.Contains(item))
-                m_PendingRestore.Add(item);
+            if (ignoreParentCollisions && args.interactableObject is XRBaseInteractable item && !pendingRestore.Contains(item))
+                pendingRestore.Add(item);
         }
 
         private void ApplyToItem(IXRSelectInteractable item, bool grabbable)

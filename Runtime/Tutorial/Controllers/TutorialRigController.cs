@@ -11,15 +11,11 @@ namespace ECDA.VRTutorialKit
         void Start()
         {
             tutorialManager = TutorialManager.Instance;
-            if (tutorialManager == null)
-            {
-                Debug.LogError("TutorialManager instance not found.");
-                return;
-            }
+            if (tutorialManager == null) return;
             rigController = GetComponent<RigController>();
             if (rigController == null)
             {
-                Debug.LogError("RigController component not found on the same GameObject.");
+                Debug.LogError($"[TutorialRigController] '{name}' has no RigController.", this);
                 return;
             }
             tutorialManager.OnTutorialStepChanged += OnTutorialStepChanged;

@@ -7,9 +7,9 @@ namespace ECDA.VRTutorialKit
     {
         public IEnumerator OnBeforeSceneChange()
         {
-            Debug.Log("Running some logic before scene change...");
+            Debug.Log("[TestBeforeSceneChangeFunc] Running some logic before scene change...", this);
             yield return new WaitForSeconds(5f);
-            Debug.Log("Finished logic before scene change!");
+            Debug.Log("[TestBeforeSceneChangeFunc] Finished logic before scene change.", this);
         }
     }
 }

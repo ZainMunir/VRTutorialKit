@@ -8,7 +8,7 @@ namespace ECDA.VRTutorialKit
         [SerializeField] private float rotationSpeed = 10f;
         [SerializeField] private float fadeSpeed = 5f;
 
-        private MaterialPropertyBlock _propBlock;
+        private MaterialPropertyBlock propertyBlock;
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
         private float alpha = 0f;
         private bool isActive = false;
@@ -18,12 +18,12 @@ namespace ECDA.VRTutorialKit
         {
             if (arrowRenderer == null)
             {
-                Debug.LogError("Arrow renderer not assigned in GuidingArrow!");
+                Debug.LogError($"[GuidingArrow] '{name}' has no arrow renderer assigned.", this);
                 enabled = false;
                 return;
             }
 
-            _propBlock = new MaterialPropertyBlock();
+            propertyBlock = new MaterialPropertyBlock();
 
             SetAlpha(0);
         }
@@ -64,14 +64,14 @@ namespace ECDA.VRTutorialKit
 
         private void SetAlpha(float alpha)
         {
-            arrowRenderer.GetPropertyBlock(_propBlock);
+            arrowRenderer.GetPropertyBlock(propertyBlock);
 
             Color c = arrowRenderer.sharedMaterial.GetColor(BaseColorId);
             c.a = alpha;
 
-            _propBlock.SetColor(BaseColorId, c);
+            propertyBlock.SetColor(BaseColorId, c);
 
-            arrowRenderer.SetPropertyBlock(_propBlock);
+            arrowRenderer.SetPropertyBlock(propertyBlock);
         }
     }
 }

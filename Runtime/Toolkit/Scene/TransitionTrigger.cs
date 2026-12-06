@@ -15,7 +15,7 @@ namespace ECDA.VRTutorialKit
             }
             else
             {
-                Debug.LogError("No SceneTransitionManager found in the world!");
+                Debug.LogError($"[TransitionTrigger] No SceneTransitionController in the scene for '{name}'.", this);
             }
         }
     }

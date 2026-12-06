@@ -8,22 +8,18 @@ namespace ECDA.VRTutorialKit
     {
         public Handedness handSide;
 
-        CalloutGazeController m_CalloutGazeController;
+        CalloutGazeController calloutGazeController;
         TutorialManager tutorialManager;
 
         void Awake()
         {
-            m_CalloutGazeController = GetComponent<CalloutGazeController>();
+            calloutGazeController = GetComponent<CalloutGazeController>();
         }
 
         void Start()
         {
             tutorialManager = TutorialManager.Instance;
-            if (tutorialManager == null)
-            {
-                Debug.LogError("TutorialManager instance not found.");
-                return;
-            }
+            if (tutorialManager == null) return;
             tutorialManager.OnTutorialStepChanged += OnTutorialStepChanged;
             UpdateTooltips();
         }
@@ -72,16 +68,16 @@ namespace ECDA.VRTutorialKit
             Callout callout = instance.GetComponent<Callout>();
             if (callout == null)
             {
-                Debug.LogWarning("Tooltip prefab does not contain a Callout component.");
+                Debug.LogWarning($"[TooltipController] The tooltip prefab on '{name}' has no Callout component.", this);
                 return;
             }
             callout.SetHandSide(handSide);
 
             // Attach GazeHoverStart and GazeHoverEnd to the CalloutGazeController events
-            if (m_CalloutGazeController != null)
+            if (calloutGazeController != null)
             {
-                m_CalloutGazeController.facingEntered.AddListener(callout.GazeHoverStart);
-                m_CalloutGazeController.facingExited.AddListener(callout.GazeHoverEnd);
+                calloutGazeController.facingEntered.AddListener(callout.GazeHoverStart);
+                calloutGazeController.facingExited.AddListener(callout.GazeHoverEnd);
             }
         }
 
@@ -101,10 +97,10 @@ namespace ECDA.VRTutorialKit
             foreach (Transform child in transform)
             {
                 Callout callout = child.GetComponent<Callout>();
-                if (callout != null && m_CalloutGazeController != null)
+                if (callout != null && calloutGazeController != null)
                 {
-                    m_CalloutGazeController.facingEntered.RemoveListener(callout.GazeHoverStart);
-                    m_CalloutGazeController.facingExited.RemoveListener(callout.GazeHoverEnd);
+                    calloutGazeController.facingEntered.RemoveListener(callout.GazeHoverStart);
+                    calloutGazeController.facingExited.RemoveListener(callout.GazeHoverEnd);
                 }
                 Destroy(child.gameObject);
             }

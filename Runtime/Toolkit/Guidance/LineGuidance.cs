@@ -6,17 +6,14 @@ namespace ECDA.VRTutorialKit
     {
         [SerializeField] private LineRenderer lineRenderer;
 
-        [SerializeField] private float delayAfterPrevious = 10f;
-        public override float DelayAfterPrevious => delayAfterPrevious;
-
         public override void EnableGuidance()
         {
-            lineRenderer.enabled = true;
+            if (lineRenderer != null) lineRenderer.enabled = true;
         }
 
         public override void DisableGuidance()
         {
-            lineRenderer.enabled = false;
+            if (lineRenderer != null) lineRenderer.enabled = false;
         }
     }
 }

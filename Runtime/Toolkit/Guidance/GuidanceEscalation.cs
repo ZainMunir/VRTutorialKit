@@ -6,63 +6,73 @@ namespace ECDA.VRTutorialKit
 {
     public class GuidanceEscalation : MonoBehaviour
     {
-        [SerializeField] private GuidanceProvider[] guidanceProviders;
-        private Coroutine escalationCoroutine;
+        [Tooltip("Turned on in order, each after its own delay. Earlier levels stay on.")]
+        [SerializeField] private GuidanceProvider[] providers;
+
+        [Tooltip("Start when this object is enabled, e.g. as part of a beat's Active During Beat. Always stops when disabled.")]
+        [SerializeField] private bool startOnEnable = false;
+
+        private Coroutine escalation;
         private int level;
+
+        public bool IsRunning => escalation != null;
 
         public static event Action<GuidanceEscalation> AnyStarted;
         public static event Action<GuidanceEscalation, int, GuidanceProvider> AnyEscalated;
         public static event Action<GuidanceEscalation, int> AnyStopped;
 
-        private void Start()
+        private void Awake() => DisableAll();
+
+        private void OnEnable()
         {
-            DisableAll();
+            if (startOnEnable) StartGuidance();
         }
 
-        public void EnableEffect()
+        private void OnDisable() => StopGuidance();
+
+        [ContextMenu("Start Guidance")]
+        public void StartGuidance()
         {
-            DisableAll();
+            StopGuidance();
             level = 0;
             AnyStarted?.Invoke(this);
-            escalationCoroutine = StartCoroutine(Escalate());
+            escalation = StartCoroutine(Escalate());
         }
 
-        public void DisableEffect()
+        [ContextMenu("Stop Guidance")]
+        public void StopGuidance()
         {
-            if (escalationCoroutine != null)
+            if (escalation != null)
             {
-                StopCoroutine(escalationCoroutine);
-                escalationCoroutine = null;
+                StopCoroutine(escalation);
+                escalation = null;
                 AnyStopped?.Invoke(this, level);
             }
-
             DisableAll();
         }
 
         private IEnumerator Escalate()
         {
-            if (guidanceProviders == null) yield break;
+            if (providers == null) yield break;
 
-            for (int i = 0; i < guidanceProviders.Length; i++)
+            for (int i = 0; i < providers.Length; i++)
             {
-                if (guidanceProviders[i] == null) continue;
+                if (providers[i] == null) continue;
 
-                yield return new WaitForSeconds(guidanceProviders[i].DelayAfterPrevious);
-                guidanceProviders[i].EnableGuidance();
+                yield return new WaitForSeconds(providers[i].DelayAfterPrevious);
+                providers[i].EnableGuidance();
                 level = i + 1;
-                AnyEscalated?.Invoke(this, i, guidanceProviders[i]);
+                AnyEscalated?.Invoke(this, i, providers[i]);
             }
         }
 
         private void DisableAll()
         {
-            if (guidanceProviders == null) return;
+            if (providers == null) return;
 
-            for (int i = 0; i < guidanceProviders.Length; i++)
+            foreach (var provider in providers)
             {
-                if (guidanceProviders[i] == null) continue;
-
-                guidanceProviders[i].DisableGuidance();
+                if (provider != null) provider.DisableGuidance();
             }
         }
     }

@@ -6,9 +6,6 @@ namespace ECDA.VRTutorialKit
     {
         [SerializeField] private ParticleSystem particles;
 
-        [SerializeField] private float delayAfterPrevious = 10f;
-        public override float DelayAfterPrevious => delayAfterPrevious;
-
         public override void EnableGuidance()
         {
             if (particles != null) particles.Play();

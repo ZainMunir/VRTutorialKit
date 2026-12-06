@@ -4,10 +4,12 @@ namespace ECDA.VRTutorialKit
 {
     public abstract class GuidanceProvider : MonoBehaviour
     {
+        [Tooltip("Seconds to wait after the previous level of a GuidanceEscalation before this one turns on.")]
+        [SerializeField] private float delayAfterPrevious = 10f;
+
+        public float DelayAfterPrevious => delayAfterPrevious;
+
         public abstract void EnableGuidance();
         public abstract void DisableGuidance();
-
-        [Tooltip("Seconds to wait after the previous provider in the escalation before this one activates.")]
-        public abstract float DelayAfterPrevious { get; }
     }
 }

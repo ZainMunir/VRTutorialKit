@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6298300365233727762}
   - component: {fileID: 5575293620353464182}
+  - component: {fileID: 4381976520174639821}
   m_Layer: 0
   m_Name: FlipArrows
   m_TagString: Untagged
@@ -83,18 +84,33 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 7639665954973720356}
-        m_TargetAssemblyTypeName: ECDA.VRTutorialKit.GuidingTarget, ecda.vrtutorialkit
-        m_MethodName: SetSelfAsTargetDelayed
-        m_Mode: 3
+      - m_Target: {fileID: 4381976520174639821}
+        m_TargetAssemblyTypeName: ECDA.VRTutorialKit.GuidanceEscalation, ecda.vrtoolkit
+        m_MethodName: StartGuidance
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 5
+          m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &4381976520174639821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6900940229758099808}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22d4468ead1c8c742a9b6c15fbe150ba, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.GuidanceEscalation
+  providers:
+  - {fileID: 7639665954973720356}
+  startOnEnable: 0
 --- !u!1 &7185524910248839576
 GameObject:
   m_ObjectHideFlags: 0
@@ -671,47 +687,11 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
       propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 5575293620353464182}
     - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 7639665954973720356}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_Target
-      value: 
-      objectReference: {fileID: 7639665954973720356}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[3].m_Target
-      value: 
-      objectReference: {fileID: 7639665954973720356}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
       propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
@@ -719,63 +699,15 @@ PrefabInstance:
       value: Execute
       objectReference: {fileID: 0}
     - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: SetSelfAsTargetDelayed
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: SetSelfAsTargetDelayed
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
-      value: SetSelfAsTargetDelayed
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
       propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: ECDA.VRTutorialKit.ExecuteOnce, ecda.vrtutorialkit
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: ECDA.VRTutorialKit.GuidingTarget, ecda.vrtutorialkit
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: ECDA.VRTutorialKit.GuidingTarget, ecda.vrtutorialkit
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: ECDA.VRTutorialKit.GuidingTarget, ecda.vrtutorialkit
       objectReference: {fileID: 0}
     - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
       propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_IntArgument
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_IntArgument
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_IntArgument
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
       propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3932288793814244460, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
-      propertyPath: m_FirstSelectEntered.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 5297401857950877046, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}
@@ -915,6 +847,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01dbaf67ee3d6b34fb5e8d6efc3c8179, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.GuidingTarget
+  delayAfterPrevious: 5
 --- !u!114 &9173939814536161973 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 182912532080142730, guid: 1c48e0fff359e9e45b3cd0463e6a6a5f, type: 3}

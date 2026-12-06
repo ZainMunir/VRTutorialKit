@@ -1,59 +1,30 @@
-using System.Collections;
 using UnityEngine;
 
 namespace ECDA.VRTutorialKit
 {
-    public class GuidingTarget : MonoBehaviour
+    public class GuidingTarget : GuidanceProvider
     {
-        private Transform targetTransform;
-        private Coroutine delayedTargetCoroutine;
-
-        void Awake()
-        {
-            targetTransform = transform;
-        }
-
-        private GuidingController GetGuidingController()
-        {
-            var guidingController = GuidingController.Instance;
-            if (guidingController == null)
-                Debug.LogError($"No {nameof(GuidingController)} found in the scene for {name}.");
-            return guidingController;
-        }
+        public override void EnableGuidance() => SetSelfAsTarget();
+        public override void DisableGuidance() => RemoveSelfAsTarget();
 
         public void SetSelfAsTarget()
         {
-            var guidingController = GetGuidingController();
-            if (guidingController == null) return;
-            guidingController.SetNewTarget(targetTransform);
+            var controller = GuidingController.Instance;
+            if (controller == null)
+            {
+                Debug.LogError($"[GuidingTarget] No {nameof(GuidingController)} in the scene to point at '{name}'.", this);
+                return;
+            }
+            controller.SetNewTarget(transform);
         }
 
         public void RemoveSelfAsTarget()
         {
-            if (delayedTargetCoroutine != null)
-            {
-                StopCoroutine(delayedTargetCoroutine);
-                delayedTargetCoroutine = null;
-            }
-            var guidingController = GetGuidingController();
-            if (guidingController == null) return;
-            guidingController.RemoveTarget(targetTransform);
-        }
-        public void SetSelfAsTargetDelayed(int secondsDelay = 10)
-        {
-            if (delayedTargetCoroutine != null)
-                StopCoroutine(delayedTargetCoroutine);
-            delayedTargetCoroutine = StartCoroutine(SetTargetAfterDelay(secondsDelay));
+            var controller = GuidingController.Instance;
+            if (controller != null) controller.RemoveTarget(transform);
         }
 
-        private IEnumerator SetTargetAfterDelay(int secondsDelay)
-        {
-            yield return new WaitForSeconds(secondsDelay);
-            SetSelfAsTarget();
-        }
-
-
-        void OnDrawGizmosSelected()
+        private void OnDrawGizmosSelected()
         {
             Gizmos.color = Color.cyan;
             Gizmos.DrawWireSphere(transform.position, 0.2f);

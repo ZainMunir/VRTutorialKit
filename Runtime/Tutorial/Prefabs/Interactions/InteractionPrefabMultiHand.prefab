@@ -261,38 +261,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4848872748312601118}
     m_Modifications:
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 8723908950694780618}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: ChangeMaterial
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: ECDA.VRTutorialKit.ChangeMaterialAction, ecda.vrtoolkit
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
       propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -392,17 +360,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
---- !u!114 &7409112229111268030 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-  m_PrefabInstance: {fileID: 7355916030047461373}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7d70ce9bd3b1634ea4d8669c5ec0b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialSubStep
 --- !u!1001 &7819014919599881089
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -411,66 +368,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4848872748312601118}
     m_Modifications:
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepActive.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepActive.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepActive.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 6208098007107436795}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepActive.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 6208098007107436795}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepActive.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ChangeMaterial
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: ChangeMaterial
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepActive.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ECDA.VRTutorialKit.ChangeMaterialAction, ecda.vrtoolkit
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: ECDA.VRTutorialKit.ChangeMaterialAction, ecda.vrtoolkit
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgument
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepActive.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
       propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -567,17 +464,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
---- !u!114 &7801846794018645698 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
-  m_PrefabInstance: {fileID: 7819014919599881089}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7d70ce9bd3b1634ea4d8669c5ec0b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialSubStep
 --- !u!1001 &8488626754339377496
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -634,22 +520,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: InteractionPrefabMultiHand
       objectReference: {fileID: 0}
-    - target: {fileID: 6467820831732025872, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
-      propertyPath: isOrdered
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6467820831732025872, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
-      propertyPath: subSteps.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6467820831732025872, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
-      propertyPath: 'subSteps.Array.data[0]'
-      value: 
-      objectReference: {fileID: 7801846794018645698}
-    - target: {fileID: 6467820831732025872, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
-      propertyPath: 'subSteps.Array.data[1]'
-      value: 
-      objectReference: {fileID: 7409112229111268030}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

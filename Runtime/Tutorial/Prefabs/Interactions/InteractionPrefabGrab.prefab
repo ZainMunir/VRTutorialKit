@@ -314,18 +314,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: InteractionPrefabGrab
       objectReference: {fileID: 0}
-    - target: {fileID: 6467820831732025872, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
-      propertyPath: subSteps.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6467820831732025872, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
-      propertyPath: 'subSteps.Array.data[0]'
-      value: 
-      objectReference: {fileID: 6138136451511290313}
-    - target: {fileID: 6467820831732025872, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
-      propertyPath: 'subSteps.Array.data[1]'
-      value: 
-      objectReference: {fileID: 8256654406073222851}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -676,69 +664,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 1.15
       objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Target
-      value: 
-      objectReference: {fileID: 6043122751899162373}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Target
-      value: 
-      objectReference: {fileID: 4010679064447507112}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: SetActive
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
-      value: SetActive
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 5098222178815327243, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
       propertyPath: onGrabbableChanged.m_PersistentCalls.m_Calls.Array.size
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5098222178815327243, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: onGrabbableChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 8039222378659543280}
-    - target: {fileID: 5098222178815327243, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: onGrabbableChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6258215412006183761, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
       propertyPath: m_LocalPosition.x
@@ -825,17 +753,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2623895677436933545, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
   m_PrefabInstance: {fileID: 4671209249738195985}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8256654406073222851 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-  m_PrefabInstance: {fileID: 4671209249738195985}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7d70ce9bd3b1634ea4d8669c5ec0b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialSubStep
 --- !u!1001 &6603018710982488961
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1166,85 +1083,9 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 1.15
       objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.size
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
-      value: 6
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Target
-      value: 
-      objectReference: {fileID: 688188251442023385}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Target
-      value: 
-      objectReference: {fileID: 5981885837324289581}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: SetActive
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
-      value: SetActive
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: OnSubStepCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
     - target: {fileID: 5098222178815327243, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
       propertyPath: onGrabbableChanged.m_PersistentCalls.m_Calls.Array.size
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5098222178815327243, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: onGrabbableChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5098222178815327243, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: onGrabbableChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 1477914708449093900}
-    - target: {fileID: 5098222178815327243, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: onGrabbableChanged.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 5098222178815327243, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: onGrabbableChanged.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SetActive
-      objectReference: {fileID: 0}
-    - target: {fileID: 5098222178815327243, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: onGrabbableChanged.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: UnityEngine.GameObject, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 5098222178815327243, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-      propertyPath: onGrabbableChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 6258215412006183761, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1311,17 +1152,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2623895677436933545, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
   m_PrefabInstance: {fileID: 7451757449708014363}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6138136451511290313 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-  m_PrefabInstance: {fileID: 7451757449708014363}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7d70ce9bd3b1634ea4d8669c5ec0b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialSubStep
 --- !u!114 &7340376780219611958 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}

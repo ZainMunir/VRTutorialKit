@@ -9,7 +9,6 @@ namespace ECDA.VRTutorialKit
         Button successButton;
         Button errorButton;
         Toggle toggle;
-        [SerializeField] private TutorialSubStep tutorialSubStep;
         [SerializeField] private Beat beat;
 
         bool successClicked = false;

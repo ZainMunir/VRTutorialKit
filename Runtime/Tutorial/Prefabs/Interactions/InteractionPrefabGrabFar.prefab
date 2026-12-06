@@ -325,14 +325,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: 1f1efaf859edaa14abd7e5f04d67d9f9, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -7511558181221131132, guid: 1f1efaf859edaa14abd7e5f04d67d9f9, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 0dcc5229a08de334f95fefd5ad2779a1, type: 2}
     - target: {fileID: -5434979241186365655, guid: 1f1efaf859edaa14abd7e5f04d67d9f9, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -476,17 +468,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
---- !u!114 &1232506617283022121 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3622863873490715346, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
-  m_PrefabInstance: {fileID: 2547983243248635899}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f7d70ce9bd3b1634ea4d8669c5ec0b2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialSubStep
 --- !u!114 &2444317031345946582 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
@@ -559,14 +540,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: InteractionPrefabGrabFar
       objectReference: {fileID: 0}
-    - target: {fileID: 6467820831732025872, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
-      propertyPath: subSteps.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6467820831732025872, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
-      propertyPath: 'subSteps.Array.data[0]'
-      value: 
-      objectReference: {fileID: 1232506617283022121}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:

@@ -5,7 +5,6 @@ namespace ECDA.VRTutorialKit
     public class ParticipantNumberStepController : MonoBehaviour
     {
         [SerializeField] private NumberPad numberPad;
-        [SerializeField] private TutorialSubStep tutorialSubStep;
         [SerializeField] private Beat beat;
 
         void OnEnable()

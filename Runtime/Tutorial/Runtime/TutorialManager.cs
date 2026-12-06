@@ -17,16 +17,16 @@ namespace ECDA.VRTutorialKit
 
         private bool[] stepsCompleted;
 
-        public Action<bool> OnStepCompleted;
+        public event Action<bool> OnStepCompleted;
 
-        public Action<bool> OnTutorialFinished;
+        public event Action<bool> OnTutorialFinished;
 
-        public Action<bool> OnTutorialStepChanged;
+        public event Action<bool> OnTutorialStepChanged;
 
         // Raised after the new config is set and before its first step can complete.
-        public Action<TutorialConfig> OnTutorialConfigChanged;
+        public event Action<TutorialConfig> OnTutorialConfigChanged;
 
-        public Action<ExitReason> OnTutorialExited;
+        public event Action<ExitReason> OnTutorialExited;
 
         public int CurrentStepIndex => currentStepIndex;
 

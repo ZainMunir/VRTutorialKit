@@ -47,8 +47,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d751567bcedede43955fb0fd8ee9dd8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialStepCompleter
-  subSteps: []
-  isOrdered: 1
   onStepCompleted:
     m_PersistentCalls:
       m_Calls:

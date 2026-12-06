@@ -68,11 +68,7 @@ namespace ECDA.VRTutorialKit
         [ContextMenu("Complete Beat")]
         public void Complete()
         {
-            if (Completed)
-            {
-                Debug.Log($"[Beat] '{name}' already completed.", this);
-                return;
-            }
+            if (Completed) return;
             Completed = true;
             OnComplete();
             AnyCompleted?.Invoke(this);

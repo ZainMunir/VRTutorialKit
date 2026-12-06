@@ -130,24 +130,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 989cd69ab4c5a804ea5b30bd43c62084, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.CompleteOnGaze
+  onAction:
+    m_PersistentCalls:
+      m_Calls: []
+  triggerOnce: 0
   gazeDuration: 2
   maxGazeAngle: 15
-  onGazeComplete:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ECDA.VRTutorialKit.TutorialSubStep, ecda.vrtutorialkit
-        m_MethodName: Complete
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  reuseOnComplete: 0
 --- !u!114 &4194017837622433434
 MonoBehaviour:
   m_ObjectHideFlags: 0

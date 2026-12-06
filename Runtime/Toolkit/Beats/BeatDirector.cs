@@ -36,6 +36,7 @@ namespace ECDA.VRTutorialKit
         public bool HasFinished { get; private set; }
 
         private Beat current;
+        private Beat awaiting;
         private int step;
         private bool advancing;
         private bool advanceRequested;
@@ -47,7 +48,7 @@ namespace ECDA.VRTutorialKit
 
         void OnDestroy()
         {
-            if (current != null) current.OnCompleted -= HandleBeatCompleted;
+            if (awaiting != null) awaiting.OnCompleted -= HandleBeatCompleted;
             running.Remove(this);
         }
 
@@ -158,6 +159,7 @@ namespace ECDA.VRTutorialKit
                         }
 
                         KitLog.Info(this, $"activating beat {++step}: {beat.name}", beat);
+                        awaiting = beat;
                         beat.OnCompleted += HandleBeatCompleted;
                         beat.Enter();
                         break;
@@ -187,7 +189,9 @@ namespace ECDA.VRTutorialKit
 
         private void HandleBeatCompleted()
         {
-            var completed = current;
+            var completed = awaiting;
+            if (completed == null) return;
+            awaiting = null;
             completed.OnCompleted -= HandleBeatCompleted;
             completed.Exit();
             KitLog.Info(this, $"completed beat {step}: {completed.name}", completed);

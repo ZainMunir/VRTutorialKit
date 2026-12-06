@@ -1,12 +1,14 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace ECDA.VRTutorialKit
 {
     public class GuidanceEscalation : MonoBehaviour
     {
         [Tooltip("Turned on in order, each after its own delay. Earlier levels stay on.")]
+        [FormerlySerializedAs("guidanceProviders")]
         [SerializeField] private GuidanceProvider[] providers;
 
         [Tooltip("Start when this object is enabled, e.g. as part of a beat's Active During Beat. Always stops when disabled.")]

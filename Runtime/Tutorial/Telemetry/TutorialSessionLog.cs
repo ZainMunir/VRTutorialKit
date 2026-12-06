@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace ECDA.VRTutorialKit
@@ -12,21 +11,8 @@ namespace ECDA.VRTutorialKit
         private TutorialManager tutorialManager;
         private double tutorialStartedAt;
         private double stepStartedAt;
-        private readonly Dictionary<TutorialSubStep, double> subStepActivatedAt = new Dictionary<TutorialSubStep, double>();
 
         private static double Now => Time.realtimeSinceStartupAsDouble;
-
-        private void OnEnable()
-        {
-            TutorialSubStep.AnyActivated += OnSubStepActivated;
-            TutorialSubStep.AnyCompleted += OnSubStepCompleted;
-        }
-
-        private void OnDisable()
-        {
-            TutorialSubStep.AnyActivated -= OnSubStepActivated;
-            TutorialSubStep.AnyCompleted -= OnSubStepCompleted;
-        }
 
         private void Start()
         {
@@ -77,7 +63,6 @@ namespace ECDA.VRTutorialKit
         private void LogStepStarted(string direction)
         {
             stepStartedAt = Now;
-            subStepActivatedAt.Clear();
             Log("step_started", new StepStartedInfo
             {
                 index = tutorialManager.CurrentStepIndex,
@@ -123,22 +108,6 @@ namespace ECDA.VRTutorialKit
             if (logger != null) logger.EndSession();
         }
 
-        private void OnSubStepActivated(TutorialSubStep subStep)
-        {
-            subStepActivatedAt[subStep] = Now;
-            Log("substep_active", new SubStepInfo { stepIndex = CurrentStepIndex, subStep = subStep.name });
-        }
-
-        private void OnSubStepCompleted(TutorialSubStep subStep)
-        {
-            // -1 when the substep was completed without ever being activated.
-            float seconds = subStepActivatedAt.TryGetValue(subStep, out double activatedAt) ? (float)(Now - activatedAt) : -1f;
-            subStepActivatedAt.Remove(subStep);
-            Log("substep_completed", new SubStepCompletedInfo { stepIndex = CurrentStepIndex, subStep = subStep.name, seconds = seconds });
-        }
-
-        private int CurrentStepIndex => tutorialManager != null ? tutorialManager.CurrentStepIndex : -1;
-
         private static string ConfigName(TutorialConfig config) => config != null ? config.name : string.Empty;
 
         private static string StepName(TutorialStep step) => step != null ? step.name : string.Empty;
@@ -175,21 +144,6 @@ namespace ECDA.VRTutorialKit
         {
             public int index;
             public string step;
-            public float seconds;
-        }
-
-        [Serializable]
-        private struct SubStepInfo
-        {
-            public int stepIndex;
-            public string subStep;
-        }
-
-        [Serializable]
-        private struct SubStepCompletedInfo
-        {
-            public int stepIndex;
-            public string subStep;
             public float seconds;
         }
 

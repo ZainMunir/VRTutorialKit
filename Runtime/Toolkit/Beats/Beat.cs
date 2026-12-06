@@ -44,6 +44,7 @@ namespace ECDA.VRTutorialKit
 
         public abstract void OnEnter();
         public abstract void OnExit();
+        protected virtual void OnComplete() { }
 
         public void Prepare()
         {
@@ -73,6 +74,7 @@ namespace ECDA.VRTutorialKit
                 return;
             }
             Completed = true;
+            OnComplete();
             AnyCompleted?.Invoke(this);
             OnCompleted?.Invoke();
         }

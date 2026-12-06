@@ -60,7 +60,7 @@ namespace ECDA.VRTutorialKit
             }
             HasStarted = true;
 
-            foreach (var beat in GetComponentsInChildren<Beat>(true))
+            foreach (var beat in CollectBeats())
                 beat.Prepare();
 
             onBeforeStart?.Invoke();
@@ -76,6 +76,26 @@ namespace ECDA.VRTutorialKit
 
             current = startBeat;
             Advance();
+        }
+
+        private HashSet<Beat> CollectBeats()
+        {
+            var beats = new HashSet<Beat>(GetComponentsInChildren<Beat>(true));
+            var reached = new HashSet<Beat>();
+            var queue = new Queue<Beat>();
+            if (startBeat != null) queue.Enqueue(startBeat);
+
+            while (queue.Count > 0)
+            {
+                var beat = queue.Dequeue();
+                if (beat == null || !reached.Add(beat)) continue;
+
+                beats.Add(beat);
+                foreach (var next in beat.PossibleNext) queue.Enqueue(next);
+                foreach (var part in beat.Parts) queue.Enqueue(part);
+            }
+
+            return beats;
         }
 
         [ContextMenu("Skip Current Beat")]

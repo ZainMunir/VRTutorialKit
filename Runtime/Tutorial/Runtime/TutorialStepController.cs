@@ -4,82 +4,32 @@ using UnityEngine.Events;
 
 namespace ECDA.VRTutorialKit
 {
+    [RequireComponent(typeof(BeatDirector))]
     public class TutorialStepController : MonoBehaviour
     {
+        [Tooltip("Read once by the beat migration; removed after.")]
         public List<TutorialSubStep> subSteps = new List<TutorialSubStep>();
+        [Tooltip("Read once by the beat migration; removed after.")]
         public bool isOrdered = true;
+
         public UnityEvent onStepCompleted;
-        private int m_CurrentSubStepIndex = 0;
 
-        private void Start()
+        private BeatDirector director;
+
+        private void Awake()
         {
-            InitializeSubSteps();
+            director = GetComponent<BeatDirector>();
+            if (director == null)
+            {
+                Debug.LogError($"[TutorialStepController] '{name}' has no BeatDirector; the step will never complete.", this);
+                return;
+            }
+            director.onFinished.AddListener(CompleteCurrentStep);
         }
 
-        private void InitializeSubSteps()
+        private void OnDestroy()
         {
-            if (subSteps.Count == 0) return;
-
-            foreach (var step in subSteps)
-            {
-                step.Initialize(this);
-            }
-
-            if (isOrdered)
-            {
-                ActivateSubStep(0);
-            }
-            else
-            {
-                foreach (var step in subSteps)
-                {
-                    step.SetActive(true);
-                }
-            }
-        }
-
-        private void ActivateSubStep(int index)
-        {
-            if (index >= 0 && index < subSteps.Count)
-            {
-                subSteps[index].SetActive(true);
-            }
-        }
-
-        public void OnSubStepCompleted(TutorialSubStep subStep)
-        {
-            if (isOrdered)
-            {
-                if (subSteps.IndexOf(subStep) == m_CurrentSubStepIndex)
-                {
-                    m_CurrentSubStepIndex++;
-                    if (m_CurrentSubStepIndex < subSteps.Count)
-                    {
-                        ActivateSubStep(m_CurrentSubStepIndex);
-                    }
-                    else
-                    {
-                        CompleteCurrentStep();
-                    }
-                }
-            }
-            else
-            {
-                bool allCompleted = true;
-                foreach (var step in subSteps)
-                {
-                    if (!step.IsCompleted)
-                    {
-                        allCompleted = false;
-                        break;
-                    }
-                }
-
-                if (allCompleted)
-                {
-                    CompleteCurrentStep();
-                }
-            }
+            if (director != null) director.onFinished.RemoveListener(CompleteCurrentStep);
         }
 
         [ContextMenu("Complete Step")]

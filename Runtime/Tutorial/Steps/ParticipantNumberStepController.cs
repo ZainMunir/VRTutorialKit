@@ -6,6 +6,7 @@ namespace ECDA.VRTutorialKit
     {
         [SerializeField] private NumberPad numberPad;
         [SerializeField] private TutorialSubStep tutorialSubStep;
+        [SerializeField] private Beat beat;
 
         void OnEnable()
         {
@@ -29,7 +30,7 @@ namespace ECDA.VRTutorialKit
                 Debug.LogError("ParticipantProfile instance not found; the participant number was not recorded.");
             }
 
-            tutorialSubStep.Complete();
+            beat.Complete();
         }
     }
 }

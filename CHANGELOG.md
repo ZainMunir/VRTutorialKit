@@ -19,6 +19,40 @@ like
 git log v0.0.0..HEAD --oneline --no-decorate
 ```
 
+## v0.7.0
+**Breaking.** Moves the tutorial's step orchestration onto beats: each step's `TutorialStepController` now runs a `BeatDirector`, and `TutorialSubStep` is removed in favour of `EventBeat` (`subSteps` and `isOrdered` are gone). Removes `BeatCondition`; beats use `ConditionSourceBase`, whose `IsConditionMet` is now read-only. `TutorialManager`'s callbacks are now events. Adds the beat sequencer (`BeatDirector`, `EventBeat`, `BranchBeat`, `ConditionBeat`, `AllOfBeat`, `ConditionalEvent`), guidance escalation, and session logging with an uploader (`TutorialSessionLog`, `InteractionSessionLog`, `BeatSessionLog`). Also adds the number pad and multi-hand steps, held-object interactions, doors and drawers, and skippable configs
+
+1f11cb7 update: package version
+75aec6d remove: TutorialSubStep and beat migration tool; add beat logging to sample scene
+51bbcdb remove: tutorial substep leftovers and migration data from prefabs
+6573cd3 migrate: tutorial interaction prefabs onto beats
+d77f6b7 add: tutorial beat bridge + migration tool
+1da249a refactor: beats use ConditionSourceBase, add ConditionBeat, read-only condition state
+d0d0d3a add: beat sequencer (from VREmergency), guidance escalation, beat telemetry
+49ff952 fix: multi-hand extra sphere persisting, text
+cdf5a6d add: placementzone new mesh bowl shape
+bf833f4 add: multihand step + exclusive socket, manualconditionsource, hovervisual fix
+26a8771 wip: making multi-handed step
+1f874a8 add: interactions with an object while held
+d2f806e fix: warnings about file locations
+5b67d22 add: extra log types
+dd6c61c add: option to set skippable for configs
+3bccc54 add: better ux for numpad
+67d801d add: tutorial and general interaction logging
+006829b add: re-establish samples folder link
+18a8fbc add: number pad input step
+f30bc7e add: continuous uploader, working at vercel endpoint, working in build
+1ddeba0 add: init of session logging, local upload working
+36982a7 add: triggerEvent access gameobject
+a9b1200 add: respawn logic additions from outsourced
+7041e6e change: grab text disappears on grab
+5b6e3cd change: make door not interactable until in front of it / add small walls to reduce accidental teleport
+b6cbfb6 add: simple interactable with attach point for doors/drawers
+d43bbd9 add: target tag trigger event, nicer editor visuals for layers/tags
+4323a24 add: promote transform tweens, haptics and glue from the apps
+c4dcb36 fix: wrong repo's commit hashes
+89267d6 changelog: entry v0.6.0
+
 ## v0.6.0
 **Breaking.** Splits the package into two assemblies: `ecda.vrtoolkit` (reusable VR building blocks) and `ecda.vrtutorialkit` (the tutorial, which references it). Renames `IConditionSource` → `ConditionSourceBase`, `ProgressProvider` → `IProgressProvider`, `Target` → `ArrowTarget`, and the editor assembly to `ecda.vrtoolkit.Editor`. Also adds the licence and third-party notices
 

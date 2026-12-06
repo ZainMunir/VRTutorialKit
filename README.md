@@ -8,8 +8,8 @@ The package ships two assemblies. The tutorial depends on the toolkit; never the
 
 | Assembly | Location | What it is |
 |---|---|---|
-| `ecda.vrtoolkit` | `Runtime/Toolkit/` | Reusable VR building blocks: sockets, grabs, respawn, hinges, sliders and transform tweens, highlights, guidance arrows, conditions and progress, rig and fade, haptics, scene transitions, hands, callouts, UI Toolkit helpers |
-| `ecda.vrtutorialkit` | `Runtime/Tutorial/` | The tutorial itself: manager, config and steps, substeps, the step controllers and the step prefabs |
+| `ecda.vrtoolkit` | `Runtime/Toolkit/` | Reusable VR building blocks: sockets, grabs, respawn, hinges, sliders and transform tweens, highlights, guidance arrows and escalation, conditions and progress, beats and beat directors, rig and fade, haptics, scene transitions, hands, callouts, UI Toolkit helpers |
+| `ecda.vrtutorialkit` | `Runtime/Tutorial/` | The tutorial itself: manager, config and steps, the step controllers (each step runs a beat director) and the step prefabs |
 | `ecda.vrtoolkit.Editor` | `Editor/` | Inspector drawers and authoring tools for the toolkit |
 
 A project that only wants the interaction building blocks can reference `ecda.vrtoolkit`
@@ -126,7 +126,7 @@ flight.
 
 ### What gets logged
 
-Two components write the events below. Neither needs wiring; add them and they find what they
+Three components write the events below. None needs wiring; add them and they find what they
 listen to.
 
 - **`TutorialSessionLog`** (tutorial scene, next to `TutorialManager`): the tutorial's flow. It
@@ -136,6 +136,9 @@ listen to.
   what the participant does in the scene. Each group of events has its own checkbox
   (interactions, locomotion, conditions, respawns), checked when the event happens, so they can
   also be switched at runtime. Disabling the component mutes all of them.
+- **`BeatSessionLog`** (any scene with beat directors, including the tutorial): directors and
+  beats, branches and conditional events, and guidance escalation. Each group has its own
+  checkbox, read when the component is enabled.
 
 `SessionLogger` itself writes the session, scene and language events, so every session has them
 whichever components are present.
@@ -159,10 +162,18 @@ seen.
 | `config_selected` | `config`, `stepCount` | `TutorialSessionLog` |
 | `step_started` | `index`, `step`, `direction` (`first`, `next`, `previous`, `skip`, `config_changed`) | `TutorialSessionLog` |
 | `step_completed` | `index`, `step`, `seconds` on the step | `TutorialSessionLog` |
-| `substep_active` | `stepIndex`, `subStep` | `TutorialSessionLog` |
-| `substep_completed` | `stepIndex`, `subStep`, `seconds` active | `TutorialSessionLog` |
 | `tutorial_all_steps_completed` | `seconds` since `tutorial_started` | `TutorialSessionLog` |
 | `tutorial_exited` | `reason` (`finished`, `skipped`), `lastStepIndex`, `lastStep`, `seconds` | `TutorialSessionLog` |
+| `director_started` | `director`, `startBeat` | `BeatSessionLog` |
+| `director_finished` | `director`, `beats` entered, `seconds` | `BeatSessionLog` |
+| `beat_entered` | `beat`, `type`, `director`, `order` across the session, `passthrough` | `BeatSessionLog` |
+| `beat_completed` | `beat`, `seconds` since entered | `BeatSessionLog` |
+| `beat_exited` | `beat`, `next`, `seconds` since entered | `BeatSessionLog` |
+| `beat_branch` | `beat`, `condition`, `met`, `next` | `BeatSessionLog` |
+| `conditional_evaluated` | `source`, `condition`, `met` | `BeatSessionLog` |
+| `guidance_started` | `guidance` | `BeatSessionLog` |
+| `guidance_escalated` | `guidance`, `level` (from 1), `provider`, `seconds` since started | `BeatSessionLog` |
+| `guidance_stopped` | `guidance`, `level` reached, `seconds` | `BeatSessionLog` |
 | `grab` | `target`, `hand` (`left`, `right`, `none`), `via` (`near`, `far`, `poke`, `gaze`) | `InteractionSessionLog` |
 | `release` | `target`, `hand`, `via`, `seconds` held, `canceled` | `InteractionSessionLog` |
 | `socket_placed` | `target`, `socket` | `InteractionSessionLog` |

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace ECDA.VRTutorialKit
@@ -85,7 +86,7 @@ namespace ECDA.VRTutorialKit
         {
             beatEnteredAt[beat] = Now;
 
-            var director = beat.GetComponentInParent<BeatDirector>(true);
+            var director = DirectorOf(beat);
             if (director != null && directors.TryGetValue(director, out var state))
                 directors[director] = (state.startedAt, state.beats + 1);
 
@@ -138,6 +139,17 @@ namespace ECDA.VRTutorialKit
         {
             Log("guidance_stopped", new GuidanceStopInfo { guidance = guidance.name, level = level, seconds = SecondsSince(guidanceStartedAt, guidance) });
             guidanceStartedAt.Remove(guidance);
+        }
+
+        private static BeatDirector DirectorOf(Beat beat)
+        {
+            foreach (var director in BeatDirector.Running)
+            {
+                var current = director.Current;
+                if (current == null) continue;
+                if (current == beat || current.Parts.Contains(beat)) return director;
+            }
+            return beat.GetComponentInParent<BeatDirector>(true);
         }
 
         private static float SecondsSince<T>(Dictionary<T, double> startedAt, T key) =>

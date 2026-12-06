@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 namespace ECDA.VRTutorialKit
 {
@@ -8,7 +9,7 @@ namespace ECDA.VRTutorialKit
     {
         public float delay = 5f;
         public bool startOnEnable = false;
-        public UnityEvent actions;
+        [FormerlySerializedAs("actions")] public UnityEvent onDelayElapsed;
         private Coroutine actionCoroutine;
 
         void OnEnable()
@@ -22,7 +23,7 @@ namespace ECDA.VRTutorialKit
         IEnumerator DelayedAction()
         {
             yield return new WaitForSeconds(delay);
-            actions?.Invoke();
+            onDelayElapsed?.Invoke();
             actionCoroutine = null;
         }
 

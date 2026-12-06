@@ -78,6 +78,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3113687504143430729, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
   m_PrefabInstance: {fileID: 3577966726278401660}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5692381076044114249 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9176114657763403573, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
+  m_PrefabInstance: {fileID: 3577966726278401660}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!114 &9083247197305510838 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5740208211974739402, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
@@ -97,6 +108,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1057037494907165457, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
+      propertyPath: startBeat
+      value: 
+      objectReference: {fileID: 1225421356722967770}
     - target: {fileID: 3929110419934294854, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -170,13 +185,40 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3929110419934294854, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1914442770055395893}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 972799797855578733, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1225421356722967770}
   m_SourcePrefab: {fileID: 100100000, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
 --- !u!4 &867631827625544299 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3929110419934294854, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
   m_PrefabInstance: {fileID: 4219155492222122285}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &3966941006926533440 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 972799797855578733, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
+  m_PrefabInstance: {fileID: 4219155492222122285}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1225421356722967770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3966941006926533440}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 933bc09b5fe645ef996838d7a0a6f8f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.AllOfBeat
+  next: {fileID: 0}
+  isEnd: 1
+  activeDuringBeat: []
+  deactivateOnExit: 1
+  parts:
+  - {fileID: 1223088858632698040}
+  - {fileID: 5692381076044114249}
 --- !u!1001 &8043802202335354765
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -353,6 +395,38 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: 1.1
       objectReference: {fileID: 0}
+    - target: {fileID: 9176114657763403573, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
+      propertyPath: activeDuringBeat.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176114657763403573, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.size
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176114657763403573, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176114657763403573, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 846358561913679117}
+    - target: {fileID: 9176114657763403573, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176114657763403573, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: Unhighlight
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176114657763403573, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: ECDA.VRTutorialKit.HighlightObject, ecda.vrtutorialkit
+      objectReference: {fileID: 0}
+    - target: {fileID: 9176114657763403573, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -382,6 +456,17 @@ MonoBehaviour:
   outlineWidth: 10
   startHighlighted: 1
   highlightDelaySeconds: 0
+--- !u!114 &1223088858632698040 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9176114657763403573, guid: 744de4767d25bb442aaddc86d409489b, type: 3}
+  m_PrefabInstance: {fileID: 8043802202335354765}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!114 &2308098693862836807 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5740208211974739402, guid: 744de4767d25bb442aaddc86d409489b, type: 3}

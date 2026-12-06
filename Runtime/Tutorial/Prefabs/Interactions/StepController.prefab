@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 1130150116148167166}
   - component: {fileID: 7563395122067876754}
   - component: {fileID: 8045041706591243797}
+  - component: {fileID: 6396821546246557951}
   m_Layer: 0
   m_Name: StepController
   m_TagString: Untagged
@@ -172,3 +173,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0692eb2ea23118242983a6d1672c7e60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.AudioTrigger
+--- !u!114 &6396821546246557951
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6624052944484589955}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b36dd7139fd017478962939f995046f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.BeatDirector
+  startBeat: {fileID: 0}
+  autoStart: 1
+  onBeforeStart:
+    m_PersistentCalls:
+      m_Calls: []
+  onFinished:
+    m_PersistentCalls:
+      m_Calls: []

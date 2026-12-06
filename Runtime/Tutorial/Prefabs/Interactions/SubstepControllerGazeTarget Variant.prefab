@@ -67,7 +67,7 @@ PrefabInstance:
     - target: {fileID: 6781431991913945692, guid: 36382aa2799f05f4dbbba36b0aa33bef, type: 3}
       propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 5008034945972101158}
+      objectReference: {fileID: 8462640150908637913}
     - target: {fileID: 6781431991913945692, guid: 36382aa2799f05f4dbbba36b0aa33bef, type: 3}
       propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -82,7 +82,7 @@ PrefabInstance:
       objectReference: {fileID: 5008034945972101158}
     - target: {fileID: 6781431991913945692, guid: 36382aa2799f05f4dbbba36b0aa33bef, type: 3}
       propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ECDA.VRTutorialKit.TutorialSubStep, ecda.vrtutorialkit
+      value: ECDA.VRTutorialKit.EventBeat, ecda.vrtoolkit
       objectReference: {fileID: 0}
     - target: {fileID: 6781431991913945692, guid: 36382aa2799f05f4dbbba36b0aa33bef, type: 3}
       propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -143,6 +143,34 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
       propertyPath: OnSubStepActive.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+      propertyPath: onEnter.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+      propertyPath: onEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+      propertyPath: onEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 3828935456173366384}
+    - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+      propertyPath: onEnter.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+      propertyPath: onEnter.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetSelfAsTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+      propertyPath: onEnter.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ECDA.VRTutorialKit.GuidingTarget, ecda.vrtutorialkit
+      objectReference: {fileID: 0}
+    - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+      propertyPath: onEnter.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 7230626284315409600, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
@@ -213,3 +241,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7d70ce9bd3b1634ea4d8669c5ec0b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialSubStep
+--- !u!114 &8462640150908637913 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+  m_PrefabInstance: {fileID: 4991993660864363877}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat

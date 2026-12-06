@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 5244410191806192125}
     m_Modifications:
+    - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+      propertyPath: isEnd
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7230626284315409600, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.5507
@@ -74,6 +78,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7d70ce9bd3b1634ea4d8669c5ec0b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialSubStep
+--- !u!114 &3254517154325133934 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+  m_PrefabInstance: {fileID: 2097577586815833554}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8234949939532853960}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!1 &8234949939532853960 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8022174160417482522, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
@@ -93,6 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.ParticipantNumberStepController
   numberPad: {fileID: 2515594022466216879}
   tutorialSubStep: {fileID: 2151336634761611409}
+  beat: {fileID: 3254517154325133934}
 --- !u!4 &8738197105367214354 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7230626284315409600, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
@@ -179,6 +195,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1057037494907165457, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
+      propertyPath: startBeat
+      value: 
+      objectReference: {fileID: 3254517154325133934}
     - target: {fileID: 3929110419934294854, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

@@ -103,7 +103,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.ChangeMaterialOnComplete
   newMaterial: {fileID: 2100000, guid: 197ff8ca9b6e5d0429613ba4b4e8f275, type: 2}
-  subStep: {fileID: 0}
 --- !u!1001 &5356138813722139363
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -178,7 +177,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5892832185039759866, guid: 37b620fce7a8822459a1794ecc78f023, type: 3}
       propertyPath: onValidEntry.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: ECDA.VRTutorialKit.TutorialSubStep, ecda.vrtutorialkit
+      value: ECDA.VRTutorialKit.EventBeat, ecda.vrtoolkit
       objectReference: {fileID: 0}
     - target: {fileID: 5892832185039759866, guid: 37b620fce7a8822459a1794ecc78f023, type: 3}
       propertyPath: onValidEntry.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName

@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: -45
       objectReference: {fileID: 0}
+    - target: {fileID: 5621399425034512686, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+      propertyPath: next
+      value: 
+      objectReference: {fileID: 556694325118623230}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -90,6 +94,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1904223425836153426, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
   m_PrefabInstance: {fileID: 1863090961365933854}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6329879258024998448 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5621399425034512686, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+  m_PrefabInstance: {fileID: 1863090961365933854}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!114 &7433601282747106511 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9147500928141794257, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
@@ -109,6 +124,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6957649881067107220}
     m_Modifications:
+    - target: {fileID: 2535241058267400452, guid: 4197618996b691447879d3b7b82d83fa, type: 3}
+      propertyPath: next
+      value: 
+      objectReference: {fileID: 794639888239131148}
     - target: {fileID: 6373307055835731874, guid: 4197618996b691447879d3b7b82d83fa, type: 3}
       propertyPath: m_LocalPosition.x
       value: -2
@@ -166,6 +185,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4197618996b691447879d3b7b82d83fa, type: 3}
+--- !u!114 &556694325118623230 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2535241058267400452, guid: 4197618996b691447879d3b7b82d83fa, type: 3}
+  m_PrefabInstance: {fileID: 2636640726295270650}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!114 &3983589815179095809 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1432064493855538171, guid: 4197618996b691447879d3b7b82d83fa, type: 3}
@@ -262,6 +292,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: 45
       objectReference: {fileID: 0}
+    - target: {fileID: 5621399425034512686, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+      propertyPath: next
+      value: 
+      objectReference: {fileID: 6190978361185866003}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -283,6 +317,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7d70ce9bd3b1634ea4d8669c5ec0b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialSubStep
+--- !u!114 &8856913920292760882 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5621399425034512686, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+  m_PrefabInstance: {fileID: 3812627721964962844}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!1001 &4232595049342322531
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -363,6 +408,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: 90
       objectReference: {fileID: 0}
+    - target: {fileID: 5621399425034512686, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+      propertyPath: next
+      value: 
+      objectReference: {fileID: 109044252546410538}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -384,6 +433,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7d70ce9bd3b1634ea4d8669c5ec0b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialSubStep
+--- !u!114 &8412172406652939853 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5621399425034512686, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+  m_PrefabInstance: {fileID: 4232595049342322531}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!1001 &4973126530124026658
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -464,11 +524,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.y
       value: -180
       objectReference: {fileID: 0}
+    - target: {fileID: 5621399425034512686, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+      propertyPath: next
+      value: 
+      objectReference: {fileID: 8412172406652939853}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+--- !u!114 &794639888239131148 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5621399425034512686, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+  m_PrefabInstance: {fileID: 4973126530124026658}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!114 &4320759202070890739 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9147500928141794257, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
@@ -553,11 +628,26 @@ PrefabInstance:
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5621399425034512686, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+      propertyPath: isEnd
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+--- !u!114 &109044252546410538 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5621399425034512686, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
+  m_PrefabInstance: {fileID: 5728684098140487940}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!114 &3562959137038228181 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9147500928141794257, guid: 1ec8867cb7e642640b5f8d5f2fa62f48, type: 3}
@@ -582,6 +672,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1057037494907165457, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
+      propertyPath: startBeat
+      value: 
+      objectReference: {fileID: 8856913920292760882}
     - target: {fileID: 3929110419934294854, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -697,6 +791,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 6957649881067107220}
     m_Modifications:
+    - target: {fileID: 2535241058267400452, guid: 4197618996b691447879d3b7b82d83fa, type: 3}
+      propertyPath: next
+      value: 
+      objectReference: {fileID: 6329879258024998448}
     - target: {fileID: 6373307055835731874, guid: 4197618996b691447879d3b7b82d83fa, type: 3}
       propertyPath: m_LocalPosition.x
       value: 4.5
@@ -759,6 +857,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8593129415539890808, guid: 4197618996b691447879d3b7b82d83fa, type: 3}
   m_PrefabInstance: {fileID: 8558029289006471191}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6190978361185866003 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2535241058267400452, guid: 4197618996b691447879d3b7b82d83fa, type: 3}
+  m_PrefabInstance: {fileID: 8558029289006471191}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!114 &7285572240411452396 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1432064493855538171, guid: 4197618996b691447879d3b7b82d83fa, type: 3}

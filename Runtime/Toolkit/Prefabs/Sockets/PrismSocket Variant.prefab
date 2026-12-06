@@ -98,7 +98,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.ChangeMaterialOnComplete
   newMaterial: {fileID: 2100000, guid: 197ff8ca9b6e5d0429613ba4b4e8f275, type: 2}
-  subStep: {fileID: 0}
 --- !u!4 &881600676114779975 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1abd3e77ee925d64299ed2f286b96ae5, type: 3}
@@ -190,29 +189,8 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6441652780047499728, guid: 37b620fce7a8822459a1794ecc78f023, type: 3}
       insertIndex: -1
       addedObject: {fileID: 881600676114779975}
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 106093692981118498, guid: 37b620fce7a8822459a1794ecc78f023, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 4976500803621899709}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 37b620fce7a8822459a1794ecc78f023, type: 3}
---- !u!1 &3914640490597911903 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 106093692981118498, guid: 37b620fce7a8822459a1794ecc78f023, type: 3}
-  m_PrefabInstance: {fileID: 3975398020060515197}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4976500803621899709
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3914640490597911903}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3ed7acf0de897544bf5efadd7b9de68, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.CompleteOnSocketEnter
-  subStep: {fileID: 0}
 --- !u!4 &7948337109576452781 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6441652780047499728, guid: 37b620fce7a8822459a1794ecc78f023, type: 3}

@@ -134,7 +134,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c52f3a62115461146a730135e620a587, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.ManualConditionSource
-  isConditionMet: 0
   onAction:
     m_PersistentCalls:
       m_Calls: []
@@ -369,7 +368,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c52f3a62115461146a730135e620a587, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.ManualConditionSource
-  isConditionMet: 0
   onAction:
     m_PersistentCalls:
       m_Calls: []
@@ -624,12 +622,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: edfbf52f1f7f7fe43bb72f253bd2e092, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.ActionOnAllConditions
-  isConditionMet: 0
   onAction:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ECDA.VRTutorialKit.TutorialSubStep, ecda.vrtutorialkit
+        m_TargetAssemblyTypeName: ECDA.VRTutorialKit.EventBeat, ecda.vrtoolkit
         m_MethodName: Complete
         m_Mode: 1
         m_Arguments:
@@ -1024,7 +1021,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc260b36a787b2c4e977db4d7920b540, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.MoveObject
-  isConditionMet: 0
   onAction:
     m_PersistentCalls:
       m_Calls: []
@@ -1047,7 +1043,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc260b36a787b2c4e977db4d7920b540, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.MoveObject
-  isConditionMet: 0
   onAction:
     m_PersistentCalls:
       m_Calls: []

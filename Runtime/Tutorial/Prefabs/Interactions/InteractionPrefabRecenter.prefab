@@ -48,8 +48,8 @@ MonoBehaviour:
   OnRecenterDetected:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4388017291770591665}
-        m_TargetAssemblyTypeName: ECDA.VRTutorialKit.TutorialSubStep, ecda.vrtutorialkit
+      - m_Target: {fileID: 870343876009200462}
+        m_TargetAssemblyTypeName: ECDA.VRTutorialKit.EventBeat, ecda.vrtoolkit
         m_MethodName: Complete
         m_Mode: 1
         m_Arguments:
@@ -68,6 +68,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1057037494907165457, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
+      propertyPath: startBeat
+      value: 
+      objectReference: {fileID: 870343876009200462}
     - target: {fileID: 3929110419934294854, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -141,6 +145,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3217785154132164563}
     m_Modifications:
+    - target: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+      propertyPath: isEnd
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7230626284315409600, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -193,6 +201,17 @@ PrefabInstance:
       addedObject: {fileID: 5211704565680987194}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+--- !u!114 &870343876009200462 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3474045150413221820, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}
+  m_PrefabInstance: {fileID: 4333127550767949042}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!114 &4388017291770591665 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 56016779267972419, guid: dd2d1fa27cd7bae40b51d097ac24b37d, type: 3}

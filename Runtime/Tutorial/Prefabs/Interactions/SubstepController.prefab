@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 56016779267972419}
   - component: {fileID: 7135425568720495075}
   - component: {fileID: 5817347510627893612}
+  - component: {fileID: 3474045150413221820}
   m_Layer: 0
   m_Name: SubstepController
   m_TagString: Untagged
@@ -174,3 +175,42 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0692eb2ea23118242983a6d1672c7e60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.AudioTrigger
+--- !u!114 &3474045150413221820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8022174160417482522}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
+  next: {fileID: 0}
+  isEnd: 0
+  activeDuringBeat:
+  - {fileID: 8022174160417482522}
+  deactivateOnExit: 0
+  onEnter:
+    m_PersistentCalls:
+      m_Calls: []
+  onCompleted:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 5817347510627893612}
+        m_TargetAssemblyTypeName: ECDA.VRTutorialKit.AudioTrigger, ecda.vrtutorialkit
+        m_MethodName: PlayClip
+        m_Mode: 2
+        m_Arguments:
+          m_ObjectArgument: {fileID: 8300000, guid: e63ee575907e70144a96b10fff8f055c, type: 3}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.AudioClip, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  onExit:
+    m_PersistentCalls:
+      m_Calls: []
+  completeOnEnter: 0

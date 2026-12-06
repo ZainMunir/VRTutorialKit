@@ -266,6 +266,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1057037494907165457, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
+      propertyPath: startBeat
+      value: 
+      objectReference: {fileID: 7340376780219611958}
     - target: {fileID: 3929110419934294854, guid: fe677d46cdecaef4e8096771a7cb5020, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -536,6 +540,62 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9626461566588256}
     m_Modifications:
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: isEnd
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 6043122751899162373}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Target
+      value: 
+      objectReference: {fileID: 4010679064447507112}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 384233856653344092, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
       propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -744,6 +804,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6258215412006183761, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
   m_PrefabInstance: {fileID: 4671209249738195985}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &4784173217056977980 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+  m_PrefabInstance: {fileID: 4671209249738195985}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!4 &6133184162382583680 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1571204935452169105, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
@@ -963,6 +1034,62 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 9626461566588256}
     m_Modifications:
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: next
+      value: 
+      objectReference: {fileID: 4784173217056977980}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 688188251442023385}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Target
+      value: 
+      objectReference: {fileID: 5981885837324289581}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+      propertyPath: onCompleted.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 384233856653344092, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
       propertyPath: m_SelectExited.m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -1195,6 +1322,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f7d70ce9bd3b1634ea4d8669c5ec0b2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.TutorialSubStep
+--- !u!114 &7340376780219611958 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 195823163592175661, guid: d0bdd8c80b00376468c263145f991d58, type: 3}
+  m_PrefabInstance: {fileID: 7451757449708014363}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d89fa99f0e5f2c14f96a9648f00f5aec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.EventBeat
 --- !u!4 &8261852945998420106 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1571204935452169105, guid: d0bdd8c80b00376468c263145f991d58, type: 3}

@@ -31,14 +31,14 @@ namespace ECDA.VRTutorialKit
         public static IReadOnlyList<BeatDirector> Running => running;
 
         public Beat StartBeat => startBeat;
-        public Beat Current => _current;
+        public Beat Current => current;
         public bool HasStarted { get; private set; }
         public bool HasFinished { get; private set; }
 
-        private Beat _current;
-        private int _step;
-        private bool _advancing;
-        private bool _advanceRequested;
+        private Beat current;
+        private int step;
+        private bool advancing;
+        private bool advanceRequested;
 
         void Start()
         {
@@ -47,7 +47,7 @@ namespace ECDA.VRTutorialKit
 
         void OnDestroy()
         {
-            if (_current != null) _current.OnCompleted -= HandleBeatCompleted;
+            if (current != null) current.OnCompleted -= HandleBeatCompleted;
             running.Remove(this);
         }
 
@@ -74,33 +74,33 @@ namespace ECDA.VRTutorialKit
             running.Add(this);
             AnyStarted?.Invoke(this);
 
-            _current = startBeat;
+            current = startBeat;
             Advance();
         }
 
         [ContextMenu("Skip Current Beat")]
         public void SkipCurrent()
         {
-            if (_current == null)
+            if (current == null)
             {
                 Debug.Log($"[BeatDirector] '{name}' has no current beat to skip.", this);
                 return;
             }
 
-            Debug.Log($"[BeatDirector] Skipping beat {_step}: {_current.name}", _current);
-            _current.Complete();
+            Debug.Log($"[BeatDirector] Skipping beat {step}: {current.name}", current);
+            current.Complete();
         }
 
         private void Advance()
         {
             // A beat completed inside its own OnEnter: let the outer Advance continue from here.
-            if (_advancing)
+            if (advancing)
             {
-                _advanceRequested = true;
+                advanceRequested = true;
                 return;
             }
 
-            _advancing = true;
+            advancing = true;
             try
             {
                 // Counted across the whole do-loop, so a cycle of beats that complete on enter still trips the limit.
@@ -108,50 +108,50 @@ namespace ECDA.VRTutorialKit
 
                 do
                 {
-                    _advanceRequested = false;
+                    advanceRequested = false;
 
-                    while (_current != null)
+                    while (current != null)
                     {
                         if (++steps > MaxStepsPerAdvance)
                         {
-                            Debug.LogError($"[BeatDirector] '{name}' traversed {steps} beats in one advance without pausing (now at '{_current.name}'); assuming a cycle in the beat graph. Aborting. Run 'Log Graph' to find it.", _current);
-                            _current = null;
+                            Debug.LogError($"[BeatDirector] '{name}' traversed {steps} beats in one advance without pausing (now at '{current.name}'); assuming a cycle in the beat graph. Aborting. Run 'Log Graph' to find it.", current);
+                            current = null;
                             running.Remove(this);
                             return;
                         }
 
-                        var beat = _current;
+                        var beat = current;
 
                         if (beat.IsPassthrough)
                         {
                             beat.Enter();
                             beat.Exit();
-                            _current = StepFrom(beat);
+                            current = StepFrom(beat);
                             continue;
                         }
 
                         if (beat.Completed)
                         {
                             beat.Exit();
-                            _current = StepFrom(beat);
+                            current = StepFrom(beat);
                             continue;
                         }
 
-                        Debug.Log($"[BeatDirector] '{name}' activating beat {++_step}: {beat.name}", beat);
+                        Debug.Log($"[BeatDirector] '{name}' activating beat {++step}: {beat.name}", beat);
                         beat.OnCompleted += HandleBeatCompleted;
                         beat.Enter();
                         break;
                     }
                 }
-                while (_advanceRequested && _current != null);
+                while (advanceRequested && current != null);
             }
             finally
             {
-                _advancing = false;
-                _advanceRequested = false;
+                advancing = false;
+                advanceRequested = false;
             }
 
-            if (_current == null) Finish();
+            if (current == null) Finish();
         }
 
         private void Finish()
@@ -167,12 +167,12 @@ namespace ECDA.VRTutorialKit
 
         private void HandleBeatCompleted()
         {
-            var completed = _current;
+            var completed = current;
             completed.OnCompleted -= HandleBeatCompleted;
             completed.Exit();
-            Debug.Log($"[BeatDirector] '{name}' completed beat {_step}: {completed.name}", completed);
+            Debug.Log($"[BeatDirector] '{name}' completed beat {step}: {completed.name}", completed);
 
-            _current = StepFrom(completed);
+            current = StepFrom(completed);
             Advance();
         }
 

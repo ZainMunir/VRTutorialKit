@@ -7,8 +7,8 @@ namespace ECDA.VRTutorialKit
     public class GuidanceEscalation : MonoBehaviour
     {
         [SerializeField] private GuidanceProvider[] guidanceProviders;
-        private Coroutine _escalationCoroutine;
-        private int _level;
+        private Coroutine escalationCoroutine;
+        private int level;
 
         public static event Action<GuidanceEscalation> AnyStarted;
         public static event Action<GuidanceEscalation, int, GuidanceProvider> AnyEscalated;
@@ -22,18 +22,18 @@ namespace ECDA.VRTutorialKit
         public void EnableEffect()
         {
             DisableAll();
-            _level = 0;
+            level = 0;
             AnyStarted?.Invoke(this);
-            _escalationCoroutine = StartCoroutine(Escalate());
+            escalationCoroutine = StartCoroutine(Escalate());
         }
 
         public void DisableEffect()
         {
-            if (_escalationCoroutine != null)
+            if (escalationCoroutine != null)
             {
-                StopCoroutine(_escalationCoroutine);
-                _escalationCoroutine = null;
-                AnyStopped?.Invoke(this, _level);
+                StopCoroutine(escalationCoroutine);
+                escalationCoroutine = null;
+                AnyStopped?.Invoke(this, level);
             }
 
             DisableAll();
@@ -49,7 +49,7 @@ namespace ECDA.VRTutorialKit
 
                 yield return new WaitForSeconds(guidanceProviders[i].DelayAfterPrevious);
                 guidanceProviders[i].EnableGuidance();
-                _level = i + 1;
+                level = i + 1;
                 AnyEscalated?.Invoke(this, i, guidanceProviders[i]);
             }
         }

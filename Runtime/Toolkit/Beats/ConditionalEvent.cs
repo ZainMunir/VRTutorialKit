@@ -6,12 +6,16 @@ namespace ECDA.VRTutorialKit
 {
     public class ConditionalEvent : MonoBehaviour
     {
-        [Tooltip("Checked fresh every time Evaluate() is called.")]
-        [SerializeField] private BeatCondition condition;
+        [Tooltip("Checked every time Evaluate() is called.")]
+        [SerializeField] private ConditionSourceBase condition;
+
+        [Tooltip("Fire onTrue when the condition is NOT met.")]
+        [SerializeField] private bool invert;
+
         public UnityEvent onTrue;
         public UnityEvent onFalse;
 
-        public static event Action<ConditionalEvent, BeatCondition, bool> AnyEvaluated;
+        public static event Action<ConditionalEvent, ConditionSourceBase, bool> AnyEvaluated;
 
         public void Evaluate()
         {
@@ -23,7 +27,7 @@ namespace ECDA.VRTutorialKit
                 return;
             }
 
-            bool met = condition.IsMet;
+            bool met = invert ^ condition.IsConditionMet;
             Debug.Log($"[ConditionalEvent] '{name}' -> {(met ? "onTrue" : "onFalse")}", this);
             AnyEvaluated?.Invoke(this, condition, met);
             (met ? onTrue : onFalse).Invoke();

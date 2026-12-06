@@ -10,7 +10,7 @@ namespace ECDA.VRTutorialKit
         [Tooltip("Directors starting and finishing; beats entered, completed and exited.")]
         [SerializeField] private bool logBeats = true;
 
-        [Tooltip("Branches taken, conditional events evaluated, beat conditions changing.")]
+        [Tooltip("Branches taken and conditional events evaluated. Conditions changing are logged by InteractionSessionLog.")]
         [SerializeField] private bool logConditions = true;
 
         [Tooltip("Guidance escalations starting, escalating and stopping.")]
@@ -38,7 +38,6 @@ namespace ECDA.VRTutorialKit
             {
                 BranchBeat.AnyResolved += OnBranchResolved;
                 ConditionalEvent.AnyEvaluated += OnConditionalEvaluated;
-                BeatCondition.AnyChanged += OnConditionChanged;
             }
 
             if (logGuidance)
@@ -58,7 +57,6 @@ namespace ECDA.VRTutorialKit
             Beat.AnyExited -= OnBeatExited;
             BranchBeat.AnyResolved -= OnBranchResolved;
             ConditionalEvent.AnyEvaluated -= OnConditionalEvaluated;
-            BeatCondition.AnyChanged -= OnConditionChanged;
             GuidanceEscalation.AnyStarted -= OnGuidanceStarted;
             GuidanceEscalation.AnyEscalated -= OnGuidanceEscalated;
             GuidanceEscalation.AnyStopped -= OnGuidanceStopped;
@@ -115,14 +113,11 @@ namespace ECDA.VRTutorialKit
             beatEnteredAt.Remove(beat);
         }
 
-        private void OnBranchResolved(BranchBeat branch, BeatCondition condition, bool met, Beat next) =>
+        private void OnBranchResolved(BranchBeat branch, ConditionSourceBase condition, bool met, Beat next) =>
             Log("beat_branch", new BranchInfo { beat = branch.name, condition = NameOf(condition), met = met, next = NameOf(next) });
 
-        private void OnConditionalEvaluated(ConditionalEvent source, BeatCondition condition, bool met) =>
+        private void OnConditionalEvaluated(ConditionalEvent source, ConditionSourceBase condition, bool met) =>
             Log("conditional_evaluated", new ConditionalInfo { source = source.name, condition = NameOf(condition), met = met });
-
-        private void OnConditionChanged(BeatCondition condition) =>
-            Log("beat_condition_changed", new ConditionInfo { condition = condition.name, type = condition.GetType().Name, met = condition.IsMet });
 
         private void OnGuidanceStarted(GuidanceEscalation guidance)
         {
@@ -204,13 +199,6 @@ namespace ECDA.VRTutorialKit
         private struct ConditionalInfo
         {
             public string source, condition;
-            public bool met;
-        }
-
-        [Serializable]
-        private struct ConditionInfo
-        {
-            public string condition, type;
             public bool met;
         }
 

@@ -6,18 +6,22 @@ namespace ECDA.VRTutorialKit
 {
     public class BranchBeat : Beat
     {
-        [Tooltip("Evaluated fresh every time this beat is entered. The inherited 'next' field is ignored.")]
-        [SerializeField] private BeatCondition condition;
+        [Tooltip("Checked every time this beat is entered. The inherited 'next' field is ignored.")]
+        [SerializeField] private ConditionSourceBase condition;
+
+        [Tooltip("Take the true branch when the condition is NOT met.")]
+        [SerializeField] private bool invert;
+
         [SerializeField] private Beat ifTrue;
         [SerializeField] private Beat ifFalse;
 
-        private Beat _resolved;
-        private bool _met;
+        private Beat resolved;
+        private bool met;
         public override bool IsPassthrough => true;
 
-        public static event Action<BranchBeat, BeatCondition, bool, Beat> AnyResolved;
+        public static event Action<BranchBeat, ConditionSourceBase, bool, Beat> AnyResolved;
 
-        public override Beat Next => _resolved;
+        public override Beat Next => resolved;
 
         public override IEnumerable<Beat> PossibleNext
         {
@@ -30,8 +34,8 @@ namespace ECDA.VRTutorialKit
 
         public override void OnEnter()
         {
-            _resolved = Resolve();
-            AnyResolved?.Invoke(this, condition, _met, _resolved);
+            resolved = Resolve();
+            AnyResolved?.Invoke(this, condition, met, resolved);
         }
 
         public override void OnExit() { }
@@ -41,12 +45,11 @@ namespace ECDA.VRTutorialKit
             if (condition == null)
             {
                 Debug.LogError($"[BranchBeat] '{name}' has no condition assigned; taking the false branch.", this);
-                _met = false;
+                met = false;
                 return ifFalse;
             }
 
-            bool met = condition.IsMet;
-            _met = met;
+            met = invert ^ condition.IsConditionMet;
             var target = met ? ifTrue : ifFalse;
             Debug.Log($"[BranchBeat] '{name}' took the {(met ? "true" : "false")} branch -> {(target != null ? target.name : "<end>")}", this);
             return target;

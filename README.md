@@ -93,6 +93,66 @@ Two steps, both required before `SimpleOutline` / `HighlightObject` will show an
 
 Import **Tutorial Assets** from the Package Manager for a working tutorial scene.
 
+## Beats
+
+A beat is one moment in a sequence: "grab the cup", "play the intro line", "place both spheres".
+A `BeatDirector` runs beats one after another. Each tutorial step is one director (on the step's
+`StepController`), and the same components work for any scripted scene.
+
+### Building a sequence
+
+1. Add a `BeatDirector` to an object, and one child object per beat, each with a beat component.
+2. Right-click the director and choose **Wire Children In Order**. It sets the director's
+   **Start Beat** to the first child, each beat's **Next** to the child after it, and ticks
+   **Is End** on the last one. It skips `BranchBeat`s; wire those by hand.
+3. Or wire by hand: **Start Beat** on the director, **Next** on each beat, **Is End** on the last.
+   A beat with no **Next** that isn't ticked **Is End** logs an error when reached, since it is
+   almost always a missing wire.
+
+Beats don't have to be children of the director. It also picks up every beat it can reach from
+**Start Beat**, so a sequence can point at beats inside other prefabs.
+
+The director starts itself on `Start`. Untick **Auto Start** to start it from an event with
+`Begin()` instead. `onBeforeStart` fires before the first beat is entered, `onFinished` after the
+last one is exited.
+
+### Every beat has
+
+- **Next** and **Is End**, as above.
+- **Active During Beat**: objects turned off when the director starts, on when this beat is
+  entered, and off again when it is exited (untick **Deactivate On Exit** to leave them on). Use
+  it for the beat's interactables, teleport anchors and guidance. A `GuidanceEscalation` with
+  **Start On Enable** in this list runs only while the beat is active.
+- `Complete()`, to finish the beat. Call it from any UnityEvent, such as a condition's `onAction`.
+  Calling it again does nothing. **Complete Beat** in the component's menu does the same.
+
+### Beat types
+
+| Component | Completes when | Use for |
+|---|---|---|
+| `EventBeat` | something calls `Complete()`, or straight after `onEnter` with **Complete On Enter** | Most beats. `onEnter`, `onCompleted` and `onExit` hook up anything else |
+| `ConditionBeat` | its condition (any `ConditionSourceBase`) is met; at once if it already is | Waiting for a gaze, an orientation, a button press or a tween to finish, several at once with `ActionOnAllConditions`, or anything else through `ManualConditionSource` set from an event |
+| `AllOfBeat` | every beat in **Parts** has completed. All parts are entered together | Tasks that can be done in any order. Parts don't need **Next** |
+| `BranchBeat` | at once: it checks its condition and goes to **If True** or **If False** (**Invert** swaps them) | Choices. Its **Next** is ignored |
+
+`ConditionalEvent` isn't a beat: it fires `onTrue` or `onFalse` when `Evaluate()` is called, for
+a one-off check inside any event.
+
+### Worth knowing
+
+- A beat completes once. If something completes a beat before the director reaches it (a door
+  opened early, say), the director passes straight over it. A sequence that loops back to a
+  beat skips it for the same reason; use a new beat for each repeat.
+- A run of beats that complete on enter and lead back to each other is stopped after 256 steps
+  and logged as a cycle.
+- **Log Graph** in the director's menu prints every beat reachable from **Start Beat**.
+- **Skip Current Beat** in the director's menu completes the current beat. With
+  `BeatDirectorDebug` in the scene, **N** does the same for the most recently started director
+  (editor and development builds only).
+- `BeatSessionLog` records directors, beats, branches and guidance (see
+  [What gets logged](#what-gets-logged)). In the editor, each beat activating and completing is
+  also logged to the console.
+
 
 ## Session telemetry
 

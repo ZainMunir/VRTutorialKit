@@ -227,7 +227,7 @@ listen to.
   from start to that button and nothing after it.
 - **`InteractionSessionLog`** (any scene with a `SessionLogger`, including the experience):
   what the participant does in the scene. Each group of events has its own checkbox
-  (interactions, locomotion, conditions, respawns), checked when the event happens, so they can
+  (interactions, locomotion, conditions, respawns, UI), checked when the event happens, so they can
   also be switched at runtime. Disabling the component mutes all of them.
 - **`BeatSessionLog`** (any scene with beat directors, including the tutorial): directors and
   beats, branches and conditional events, and guidance escalation. Each group has its own
@@ -276,6 +276,8 @@ seen.
 | `condition_met`, `condition_lost` | `source`, `type` (e.g. `ActionOnGaze`) | `InteractionSessionLog` |
 | `button_pressed` | `source`, `action` (input action name) | `InteractionSessionLog` |
 | `trigger_entered` | `trigger`, `matched` | `InteractionSessionLog` |
+| `ui_pressed` | `element`, `type` (e.g. `Button`, `Toggle`), `text`, `panel`, `hand`, `via` (`far`, `poke`, `gaze`), `system` (`uitk`, `ugui`), `enabled` | `InteractionSessionLog` |
+| `ui_changed` | `element`, `type`, `text`, `panel`, `value` (UI Toolkit only) | `InteractionSessionLog` |
 | `recenter` | `distance` the camera jumped | `InteractionSessionLog` |
 | `move_started`, `turn_started` | `provider`, `position` | `InteractionSessionLog` |
 | `teleport`, `snap_turn`, `move_ended`, `turn_ended`, `locomotion` | `provider`, `position` after, `distance`, `angle`, `seconds` | `InteractionSessionLog` |
@@ -284,3 +286,17 @@ seen.
 step's interaction prefab being replaced, rather than let go. `locomotion` covers providers
 without their own name, such as grab-move and climb. Teleports don't also log a grab of the
 floor or anchor.
+
+UI events cover UI Toolkit panels (the kit's own) and uGUI canvases. `element` is the UXML name
+or GameObject name, which stays the same in every language; `text` is what the participant saw,
+and for a radio group's `ui_changed` the option they picked. `panel` is the UXML asset a
+`UIDocument` shows (its GameObject's name when it has none), or the root canvas's GameObject.
+A press with `enabled` false hit a control that was switched off, such as Next before the step
+was done. On UI Toolkit panels a press is written when the pointer goes down on the control
+(trigger pulled or poke contact), before the control acts on it, so it comes ahead of what it
+caused and `enabled` is the state the participant saw; a press that slides off before release
+is still written. uGUI presses are written on a completed click. `hand` is `none` and
+`via` empty when no XR interactor made the press, e.g. the mouse in the editor. `ui_changed` is
+only written for the control just pressed, or the group around it, so values set by code are
+left out; sliders, which change while dragged, and typed text are not covered. `button_pressed`
+is a controller button, not UI.

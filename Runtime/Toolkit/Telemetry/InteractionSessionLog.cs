@@ -1,7 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
 using Unity.XR.CoreUtils;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UIElements;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
@@ -9,12 +13,19 @@ using UnityEngine.XR.Interaction.Toolkit.Locomotion;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Movement;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Turning;
+using UnityEngine.XR.Interaction.Toolkit.UI;
 
 namespace ECDA.VRTutorialKit
 {
-    // Records what the participant does in the scene to the session log: grabs, sockets, activations, respawns, conditions, button presses, triggers, locomotion and recenters. Works in any scene with a SessionLogger.
+    // Records what the participant does in the scene to the session log: grabs, sockets, activations, respawns, conditions, button presses, triggers, locomotion, recenters and UI presses. Works in any scene with a SessionLogger.
     public class InteractionSessionLog : MonoBehaviour
     {
+        // How long after a UI Toolkit hover ends its interactor can still be credited with a click: a poke can leave the panel in the frame it releases.
+        private const double UIHoverGraceSeconds = 0.5;
+
+        // How long after a UI Toolkit click a value change on that control is still credited to it.
+        private const double UIChangeAfterPressSeconds = 0.5;
+
         [Tooltip("Grabs, releases, socket placements and removals, activations.")]
         [SerializeField] private bool logInteractions = true;
 
@@ -27,8 +38,17 @@ namespace ECDA.VRTutorialKit
         [Tooltip("Respawns, with what caused them.")]
         [SerializeField] private bool logRespawns = true;
 
+        [Tooltip("UI presses and value changes, on UI Toolkit panels and uGUI canvases, with the hand that made them.")]
+        [SerializeField] private bool logUI = true;
+
         private readonly List<XRInteractionManager> managers = new List<XRInteractionManager>();
         private readonly HashSet<IXRSelectInteractor> hookedInteractors = new HashSet<IXRSelectInteractor>();
+        private readonly HashSet<IUIHoverInteractor> hookedUIInteractors = new HashSet<IUIHoverInteractor>();
+        private readonly Dictionary<IUIInteractor, (VisualElement element, bool hovering, double time)> uiHovers =
+            new Dictionary<IUIInteractor, (VisualElement, bool, double)>();
+        private readonly Dictionary<UIDocument, VisualElement> hookedDocuments = new Dictionary<UIDocument, VisualElement>();
+        private readonly List<XRUIInputModule> uiModules = new List<XRUIInputModule>();
+        private (VisualElement control, double time) lastUIPress;
         private readonly HashSet<IXRActivateInteractable> hookedActivatables = new HashSet<IXRActivateInteractable>();
         private readonly Dictionary<(IXRSelectInteractor, IXRSelectInteractable), (double time, string via)> selections =
             new Dictionary<(IXRSelectInteractor, IXRSelectInteractable), (double, string)>();
@@ -76,6 +96,13 @@ namespace ECDA.VRTutorialKit
                 foreach (var interactable in interactables) Hook(interactable);
             }
 
+            // uGUI presses arrive through the input module. UI Toolkit panels are hooked as interactors first hover them (OnUIHoverEntered).
+            foreach (var module in FindObjectsByType<XRUIInputModule>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                uiModules.Add(module);
+                module.pointerClick += OnUGUIClicked;
+            }
+
             xrOrigin = FindFirstObjectByType<XROrigin>();
             providers.AddRange(FindObjectsByType<LocomotionProvider>(FindObjectsInactive.Include, FindObjectsSortMode.None));
             foreach (var provider in providers)
@@ -100,6 +127,19 @@ namespace ECDA.VRTutorialKit
             {
                 interactor.selectEntered.RemoveListener(OnSelectEntered);
                 interactor.selectExited.RemoveListener(OnSelectExited);
+            }
+
+            foreach (var interactor in hookedUIInteractors)
+            {
+                interactor.uiHoverEntered.RemoveListener(OnUIHoverEntered);
+                interactor.uiHoverExited.RemoveListener(OnUIHoverExited);
+            }
+
+            foreach (var root in hookedDocuments.Values) UnhookUIRoot(root);
+
+            foreach (var module in uiModules)
+            {
+                if (module != null) module.pointerClick -= OnUGUIClicked;
             }
 
             foreach (var activatable in hookedActivatables)
@@ -127,6 +167,13 @@ namespace ECDA.VRTutorialKit
                 interactor.selectEntered.RemoveListener(OnSelectEntered);
                 interactor.selectExited.RemoveListener(OnSelectExited);
             }
+
+            if (args.interactorObject is IUIHoverInteractor uiInteractor && hookedUIInteractors.Remove(uiInteractor))
+            {
+                uiInteractor.uiHoverEntered.RemoveListener(OnUIHoverEntered);
+                uiInteractor.uiHoverExited.RemoveListener(OnUIHoverExited);
+                uiHovers.Remove(uiInteractor);
+            }
         }
 
         private void OnInteractableUnregistered(InteractableUnregisteredEventArgs args)
@@ -144,6 +191,12 @@ namespace ECDA.VRTutorialKit
             {
                 selector.selectEntered.AddListener(OnSelectEntered);
                 selector.selectExited.AddListener(OnSelectExited);
+            }
+
+            if (interactor is IUIHoverInteractor uiInteractor && hookedUIInteractors.Add(uiInteractor))
+            {
+                uiInteractor.uiHoverEntered.AddListener(OnUIHoverEntered);
+                uiInteractor.uiHoverExited.AddListener(OnUIHoverExited);
             }
         }
 
@@ -255,6 +308,222 @@ namespace ECDA.VRTutorialKit
             if (!logLocomotion) return;
             Log("recenter", new RecenterInfo { distance = distance });
         }
+
+        // XRI sends UI Toolkit input straight to the panels, past the EventSystem, so a click carries no interactor.
+        // Remembering what each interactor hovers lets a click be credited to the hand pointing at it.
+        private void OnUIHoverEntered(UIHoverEventArgs args)
+        {
+            if (args.uiSystem != UIHoverEventArgs.UISystem.UIToolkit || args.visualElement == null) return;
+            uiHovers[args.interactorObject] = (args.visualElement, true, Now);
+            if (args.uiDocument != null) HookUIDocument(args.uiDocument);
+        }
+
+        private void OnUIHoverExited(UIHoverEventArgs args)
+        {
+            if (args.uiSystem != UIHoverEventArgs.UISystem.UIToolkit) return;
+            if (uiHovers.TryGetValue(args.interactorObject, out var hover) && hover.element == args.visualElement)
+                uiHovers[args.interactorObject] = (hover.element, false, Now);
+        }
+
+        // A panel is hooked the first time it is hovered, which always comes before a press. Its root is checked
+        // again on every hover, since a UIDocument can rebuild its tree when it is re-enabled.
+        private void HookUIDocument(UIDocument document)
+        {
+            var root = document.rootVisualElement;
+            if (root == null) return;
+            if (hookedDocuments.TryGetValue(document, out var hooked))
+            {
+                if (hooked == root) return;
+                UnhookUIRoot(hooked);
+            }
+
+            hookedDocuments[document] = root;
+            root.RegisterCallback<PointerDownEvent, UIDocument>(OnUIPointerDown, document, TrickleDown.TrickleDown);
+            root.RegisterCallback<ClickEvent>(OnUIClicked, TrickleDown.TrickleDown);
+            root.RegisterCallback<ChangeEvent<bool>, UIDocument>(OnUIChanged, document, TrickleDown.TrickleDown);
+            root.RegisterCallback<ChangeEvent<int>, UIDocument>(OnUIChanged, document, TrickleDown.TrickleDown);
+            root.RegisterCallback<ChangeEvent<float>, UIDocument>(OnUIChanged, document, TrickleDown.TrickleDown);
+            root.RegisterCallback<ChangeEvent<string>, UIDocument>(OnUIChanged, document, TrickleDown.TrickleDown);
+        }
+
+        private void UnhookUIRoot(VisualElement root)
+        {
+            if (root == null) return;
+            root.UnregisterCallback<PointerDownEvent, UIDocument>(OnUIPointerDown, TrickleDown.TrickleDown);
+            root.UnregisterCallback<ClickEvent>(OnUIClicked, TrickleDown.TrickleDown);
+            root.UnregisterCallback<ChangeEvent<bool>, UIDocument>(OnUIChanged, TrickleDown.TrickleDown);
+            root.UnregisterCallback<ChangeEvent<int>, UIDocument>(OnUIChanged, TrickleDown.TrickleDown);
+            root.UnregisterCallback<ChangeEvent<float>, UIDocument>(OnUIChanged, TrickleDown.TrickleDown);
+            root.UnregisterCallback<ChangeEvent<string>, UIDocument>(OnUIChanged, TrickleDown.TrickleDown);
+        }
+
+        // A press is logged when the pointer goes down on a control, before the control acts on its release, so the
+        // line comes ahead of its effects and enabled is the state the participant saw. ClickEvent arrives a frame or so
+        // after the control has acted, and an enabled control captures the pointer, so its release never reaches this root.
+        private void OnUIPointerDown(PointerDownEvent evt, UIDocument document)
+        {
+            var control = UIControlOf(evt.target as VisualElement);
+            if (control == null) return;
+
+            lastUIPress = (control, Now);
+            if (!logUI) return;
+
+            var interactor = UIInteractorFor(control);
+            Log("ui_pressed", new UIPressInfo
+            {
+                element = UIElementName(control),
+                type = control.GetType().Name,
+                text = UIText(control),
+                panel = UIPanelName(document),
+                hand = interactor != null ? Hand(interactor) : "none",
+                via = interactor != null ? UIVia(interactor) : string.Empty,
+                system = "uitk",
+                enabled = control.enabledInHierarchy,
+            });
+        }
+
+        // A completed click restarts the window for value changes, which follow it rather than the press-down.
+        private void OnUIClicked(ClickEvent evt)
+        {
+            var control = UIControlOf(evt.target as VisualElement);
+            if (control != null) lastUIPress = (control, Now);
+        }
+
+        // Only changes to the control just pressed, or the group around it, are logged, so values set by code
+        // (a radio group's starting choice, a reset) stay out. The change can arrive a frame or more after the release.
+        private void OnUIChanged<T>(ChangeEvent<T> evt, UIDocument document)
+        {
+            if (!logUI) return;
+            // A radio group's buttons each report their own bool as well; the group's index says it once.
+            if (!(evt.target is VisualElement field) || !IsUIValueField(field) || field is RadioButton) return;
+            var pressed = lastUIPress.control;
+            if (pressed == null || Now - lastUIPress.time > UIChangeAfterPressSeconds) return;
+            if (!IsWithin(pressed, field) && !IsWithin(field, pressed)) return;
+
+            Log("ui_changed", new UIChangeInfo
+            {
+                element = UIElementName(field),
+                type = field.GetType().Name,
+                text = field is RadioButtonGroup group && evt.newValue is int index
+                    ? group.choices?.ElementAtOrDefault(index) ?? string.Empty
+                    : UIText(field),
+                panel = UIPanelName(document),
+                value = FormatUIValue(evt.newValue),
+            });
+        }
+
+        private static bool IsWithin(VisualElement element, VisualElement container) =>
+            element != null && container != null && (element == container || container.Contains(element));
+
+        // Panels in a scene often share a GameObject name ("XRI UIDocument"); the UXML they show tells them apart.
+        private static string UIPanelName(UIDocument document)
+        {
+            if (document == null) return string.Empty;
+            return document.visualTreeAsset != null ? document.visualTreeAsset.name : document.name;
+        }
+
+        private void OnUGUIClicked(GameObject target, PointerEventData eventData)
+        {
+            if (!logUI || target == null) return;
+
+            var interactor = (eventData as TrackedDeviceEventData)?.interactor as IXRInteractor;
+            var selectable = target.GetComponent<UnityEngine.UI.Selectable>();
+            var handler = selectable != null ? selectable : target.GetComponent<IPointerClickHandler>() as Component;
+            var canvas = target.GetComponentInParent<Canvas>();
+
+            // Raised before the click reaches the target, and for non-interactable buttons too: enabled tells them apart.
+            Log("ui_pressed", new UIPressInfo
+            {
+                element = target.name,
+                type = handler != null ? handler.GetType().Name : string.Empty,
+                text = UGUIText(target),
+                panel = canvas != null ? canvas.rootCanvas.name : string.Empty,
+                hand = interactor != null ? Hand(interactor) : "none",
+                via = interactor != null ? UIVia(interactor) : string.Empty,
+                system = "ugui",
+                enabled = selectable == null || selectable.IsInteractable(),
+            });
+        }
+
+        // Prefers an interactor still hovering the control, then the one that left it most recently.
+        private IXRInteractor UIInteractorFor(VisualElement control)
+        {
+            IUIInteractor best = null;
+            (VisualElement element, bool hovering, double time) bestHover = default;
+            foreach (var pair in uiHovers)
+            {
+                var hover = pair.Value;
+                if (hover.element == null || (hover.element != control && !control.Contains(hover.element))) continue;
+                if (!hover.hovering && Now - hover.time > UIHoverGraceSeconds) continue;
+
+                if (best == null || (hover.hovering && !bestHover.hovering) ||
+                    (hover.hovering == bestHover.hovering && hover.time > bestHover.time))
+                {
+                    best = pair.Key;
+                    bestHover = hover;
+                }
+            }
+            return best as IXRInteractor;
+        }
+
+        // The pressed element is often a child, such as a Button's label; the press belongs to the nearest control around it.
+        private static VisualElement UIControlOf(VisualElement element)
+        {
+            for (var e = element; e != null; e = e.parent)
+            {
+                if (e is Button || IsUIValueField(e)) return e;
+            }
+            return null;
+        }
+
+        private static bool IsUIValueField(VisualElement element) =>
+            element is BaseField<bool> || element is BaseField<int> || element is BaseField<float> ||
+            element is BaseField<string> || element is BaseField<double> || element is BaseField<long> ||
+            element is BaseField<Enum>;
+
+        // UXML names don't change with the language; unnamed controls, like a radio group's generated buttons, fall back to their text.
+        private static string UIElementName(VisualElement control)
+        {
+            if (!string.IsNullOrEmpty(control.name)) return control.name;
+            var text = UIText(control);
+            return string.IsNullOrEmpty(text) ? control.GetType().Name : text;
+        }
+
+        private static string UIText(VisualElement control)
+        {
+            switch (control)
+            {
+                case TextElement textElement: return textElement.text ?? string.Empty;
+                case BaseBoolField boolField when !string.IsNullOrEmpty(boolField.text): return boolField.text;
+                default:
+                    var label = control.Q<Label>(className: BaseField<bool>.labelUssClassName);
+                    return label != null ? label.text ?? string.Empty : string.Empty;
+            }
+        }
+
+        private static string UGUIText(GameObject target)
+        {
+            var tmp = target.GetComponentInChildren<TMPro.TMP_Text>();
+            if (tmp != null) return tmp.text;
+            var text = target.GetComponentInChildren<UnityEngine.UI.Text>();
+            return text != null ? text.text : string.Empty;
+        }
+
+        private static string FormatUIValue<T>(T value)
+        {
+            switch (value)
+            {
+                case null: return string.Empty;
+                case bool b: return b ? "true" : "false";
+                case float f: return f.ToString("R", CultureInfo.InvariantCulture);
+                case double d: return d.ToString("R", CultureInfo.InvariantCulture);
+                case IFormattable formattable: return formattable.ToString(null, CultureInfo.InvariantCulture);
+                default: return value.ToString();
+            }
+        }
+
+        // A NearFarInteractor reaches UI only through its far caster, whatever its selection region says.
+        private static string UIVia(IXRInteractor interactor) => interactor is NearFarInteractor ? "far" : Via(interactor);
 
         private void OnLocomotionStarted(LocomotionProvider provider)
         {
@@ -402,6 +671,19 @@ namespace ECDA.VRTutorialKit
         private struct TriggerInfo
         {
             public string trigger, matched;
+        }
+
+        [Serializable]
+        private struct UIPressInfo
+        {
+            public string element, type, text, panel, hand, via, system;
+            public bool enabled;
+        }
+
+        [Serializable]
+        private struct UIChangeInfo
+        {
+            public string element, type, text, panel, value;
         }
 
         [Serializable]

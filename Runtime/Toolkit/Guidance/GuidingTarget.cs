@@ -12,7 +12,7 @@ namespace ECDA.VRTutorialKit
             var controller = GuidingController.Instance;
             if (controller == null)
             {
-                Debug.LogError($"[GuidingTarget] No {nameof(GuidingController)} in the scene to point at '{name}'.", this);
+                KitLog.Error(this, $"no {nameof(GuidingController)} in the scene to point here.");
                 return;
             }
             controller.SetNewTarget(transform);

@@ -44,14 +44,14 @@ namespace ECDA.VRTutorialKit
         {
             if (condition == null)
             {
-                Debug.LogError($"[BranchBeat] '{name}' has no condition assigned; taking the false branch.", this);
+                KitLog.Error(this, "has no condition assigned; taking the false branch.");
                 met = false;
                 return ifFalse;
             }
 
             met = invert ^ condition.IsConditionMet;
             var target = met ? ifTrue : ifFalse;
-            Debug.Log($"[BranchBeat] '{name}' took the {(met ? "true" : "false")} branch -> {(target != null ? target.name : "<end>")}", this);
+            KitLog.Info(this, $"took the {(met ? "true" : "false")} branch -> {(target != null ? target.name : "<end>")}");
             return target;
         }
 
@@ -59,14 +59,14 @@ namespace ECDA.VRTutorialKit
         private void EvaluateNow()
         {
             var target = Resolve();
-            Debug.Log($"[BranchBeat] '{name}' would go to '{(target != null ? target.name : "<none>")}'.", this);
+            KitLog.Info(this, $"would go to '{(target != null ? target.name : "<none>")}'.");
         }
 
 #if UNITY_EDITOR
         private void OnValidate()
         {
             if (RawNext != null)
-                Debug.LogWarning($"[BranchBeat] '{name}' has a 'next' assigned; BranchBeat ignores it. Use If True / If False.", this);
+                KitLog.Warn(this, "has a 'next' assigned; BranchBeat ignores it. Use If True / If False.");
         }
 #endif
     }

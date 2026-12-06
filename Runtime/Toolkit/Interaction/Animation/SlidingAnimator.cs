@@ -32,7 +32,7 @@ namespace ECDA.VRTutorialKit
             }
             else
             {
-                Debug.LogWarning($"[SlidingAnimator] No renderer on '{name}'; using a length of 1.", this);
+                KitLog.Warn(this, "no renderer found; using a length of 1.");
             }
             openPosition = closedPosition + openDirection.normalized * (length * openFraction);
         }

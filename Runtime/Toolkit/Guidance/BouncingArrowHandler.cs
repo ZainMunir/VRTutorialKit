@@ -22,7 +22,7 @@ namespace ECDA.VRTutorialKit
             var target = overrideTarget != null ? overrideTarget : FindTarget();
             if (target == null)
             {
-                Debug.LogWarning($"[BouncingArrowHandler] '{name}' found no ArrowTarget tagged '{(targetTag != null ? targetTag.name : "none")}'.", this);
+                KitLog.Warn(this, $"found no ArrowTarget tagged '{(targetTag != null ? targetTag.name : "none")}'.");
                 return;
             }
             ShowArrowAt(target.transform);

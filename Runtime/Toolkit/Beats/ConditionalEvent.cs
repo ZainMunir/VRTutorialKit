@@ -21,14 +21,14 @@ namespace ECDA.VRTutorialKit
         {
             if (condition == null)
             {
-                Debug.LogError($"[ConditionalEvent] '{name}' has no condition assigned; firing onFalse.", this);
+                KitLog.Error(this, "has no condition assigned; firing onFalse.");
                 AnyEvaluated?.Invoke(this, null, false);
                 onFalse.Invoke();
                 return;
             }
 
             bool met = invert ^ condition.IsConditionMet;
-            Debug.Log($"[ConditionalEvent] '{name}' -> {(met ? "onTrue" : "onFalse")}", this);
+            KitLog.Info(this, $"-> {(met ? "onTrue" : "onFalse")}");
             AnyEvaluated?.Invoke(this, condition, met);
             (met ? onTrue : onFalse).Invoke();
         }

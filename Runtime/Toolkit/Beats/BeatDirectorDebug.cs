@@ -22,7 +22,7 @@ namespace ECDA.VRTutorialKit
 
             if (target == null)
             {
-                Debug.Log("[BeatDirectorDebug] No running director to skip in.", this);
+                KitLog.Info(this, "no running director to skip in.");
                 return;
             }
 

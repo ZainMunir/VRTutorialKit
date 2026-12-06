@@ -15,7 +15,7 @@ namespace ECDA.VRTutorialKit
 
             if (tutorialManager == null)
             {
-                Debug.LogError("[InteractionController] No TutorialManager in the scene.", this);
+                KitLog.Error(this, "no TutorialManager in the scene.");
                 return;
             }
 

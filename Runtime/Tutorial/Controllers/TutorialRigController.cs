@@ -15,7 +15,7 @@ namespace ECDA.VRTutorialKit
             rigController = GetComponent<RigController>();
             if (rigController == null)
             {
-                Debug.LogError($"[TutorialRigController] '{name}' has no RigController.", this);
+                KitLog.Error(this, "has no RigController.");
                 return;
             }
             tutorialManager.OnTutorialStepChanged += OnTutorialStepChanged;

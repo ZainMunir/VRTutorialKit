@@ -11,9 +11,42 @@ The package ships two assemblies. The tutorial depends on the toolkit; never the
 | `ecda.vrtoolkit` | `Runtime/Toolkit/` | Reusable VR building blocks: sockets, grabs, respawn, hinges, sliders and transform tweens, highlights, guidance arrows and escalation, conditions and progress, beats and beat directors, rig and fade, haptics, scene transitions, hands, callouts, UI Toolkit helpers |
 | `ecda.vrtutorialkit` | `Runtime/Tutorial/` | The tutorial itself: manager, config and steps, the step controllers (each step runs a beat director) and the step prefabs |
 | `ecda.vrtoolkit.Editor` | `Editor/` | Inspector drawers and authoring tools for the toolkit |
+| `ecda.vrtoolkit.Tests.Editor` | `Tests/Editor/` | EditMode tests; only compiled when the Test Framework is present |
 
 A project that only wants the interaction building blocks can reference `ecda.vrtoolkit`
 alone and ignore the tutorial half.
+
+### Logging
+
+Kit code logs through `KitLog` (`Info`, `Warn`, `Error`), never `Debug.Log` directly. It writes
+`[Type] objectName: message`, so every line says which component on which object logged it, and
+clicking it selects that object. `Info` is stripped from release builds; warnings and errors
+always log. Code without an object to pass (static or editor code) gives a tag instead:
+`KitLog.Warn(nameof(MyClass), "...")`. The `KitLogUsageTests` EditMode test fails on any direct
+`Debug.Log` outside `ThirdParty/`.
+
+For the console's double-click to open the line that logged rather than `KitLog` itself, enable
+**Strip logging callstack** in the Console window's menu.
+
+#### Info logs in a build
+
+`Info` calls are compiled in only when one of these is defined: `UNITY_EDITOR`,
+`DEVELOPMENT_BUILD` or `KITLOG_INFO`. To keep them in a build:
+
+- **Development build:** tick **Development Build** in the build profile. This also turns on the
+  rest of development-build behaviour (the development console, script debugging, profiler
+  connection).
+- **Release build with info logs:** add `KITLOG_INFO` as a scripting define symbol, then rebuild:
+  - for every build: **Project Settings → Player → Other Settings → Script Compilation →
+    Scripting Define Symbols**
+  - for one build profile only: the **Scripting Defines** list in that profile
+    (**File → Build Profiles**)
+
+  Remove it again for the final build. The define has to be present when the code compiles, so
+  changing it triggers a recompile.
+
+On a Quest, read the logs with `adb logcat -s Unity`, or with Android Logcat
+(**Window → Analysis → Android Logcat**) if that package is installed.
 
 ## Dependencies
 

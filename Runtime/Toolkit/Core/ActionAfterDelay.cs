@@ -53,7 +53,7 @@ namespace ECDA.VRTutorialKit
         {
             if (actionCoroutine == null)
             {
-                Debug.Log($"[ActionAfterDelay] '{name}' starting a {delay}s delay.", this);
+                KitLog.Info(this, $"starting a {delay}s delay.");
                 actionCoroutine = StartCoroutine(DelayedAction());
             }
         }

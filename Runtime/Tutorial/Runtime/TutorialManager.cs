@@ -125,7 +125,7 @@ namespace ECDA.VRTutorialKit
 
         public void ExitTutorial(ExitReason reason)
         {
-            Debug.Log($"[TutorialManager] Tutorial exited: {reason}.", this);
+            KitLog.Info(this, $"tutorial exited: {reason}.");
             OnTutorialExited?.Invoke(reason);
             var transitionController = SceneTransitionController.Instance;
             if (transitionController != null)

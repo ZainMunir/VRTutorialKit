@@ -12,7 +12,7 @@ namespace ECDA.VRTutorialKit
         {
             if (HapticRig.Instance == null)
             {
-                Debug.LogWarning($"[{name}] No HapticRig in the scene.", this);
+                KitLog.Warn(this, "no HapticRig in the scene.");
                 return;
             }
             HapticRig.Instance.Play(hand, amplitude, duration);

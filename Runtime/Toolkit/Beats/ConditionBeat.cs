@@ -11,7 +11,7 @@ namespace ECDA.VRTutorialKit
         {
             if (condition == null)
             {
-                Debug.LogError($"[ConditionBeat] '{name}' has no condition assigned; it will never complete.", this);
+                KitLog.Error(this, "has no condition assigned; it will never complete.");
                 return;
             }
 

@@ -19,7 +19,7 @@ namespace ECDA.VRTutorialKit
             var col = GetComponent<Collider>();
             if (!col.isTrigger)
             {
-                Debug.LogWarning($"[ObjectRespawnVolume] Collider on '{name}' is not a trigger; setting isTrigger.", this);
+                KitLog.Warn(this, "collider is not a trigger; setting isTrigger.");
                 col.isTrigger = true;
             }
         }

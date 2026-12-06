@@ -1,0 +1,24 @@
+{
+    "name": "ecda.vrtoolkit.Tests.Editor",
+    "rootNamespace": "",
+    "references": [
+        "GUID:0f3c91be95e3bbe4bb8324bd44ea44b2",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

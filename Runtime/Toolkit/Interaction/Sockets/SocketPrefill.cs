@@ -24,7 +24,7 @@ namespace ECDA.VRTutorialKit
             socket = GetComponent<XRSocketInteractor>();
 
             if (prefab != null && socket.startingSelectedInteractable != null)
-                Debug.LogWarning($"[{name}] Socket also has a Starting Selected Interactable; it and {prefab.name} will compete for the socket.", this);
+                KitLog.Warn(this, $"socket also has a Starting Selected Interactable; it and {prefab.name} will compete for the socket.");
         }
 
         private void Start()

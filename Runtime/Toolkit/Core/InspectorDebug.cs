@@ -6,12 +6,12 @@ namespace ECDA.VRTutorialKit
     public class InspectorDebug : MonoBehaviour
     {
         [Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
-        public void Log(string message) => UnityEngine.Debug.Log(message, this);
+        public void Log(string message) => KitLog.Info(this, message);
 
         [Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
-        public void LogWarning(string message) => UnityEngine.Debug.LogWarning(message, this);
+        public void LogWarning(string message) => KitLog.Warn(this, message);
 
         [Conditional("UNITY_EDITOR"), Conditional("DEVELOPMENT_BUILD")]
-        public void LogError(string message) => UnityEngine.Debug.LogError(message, this);
+        public void LogError(string message) => KitLog.Error(this, message);
     }
 }

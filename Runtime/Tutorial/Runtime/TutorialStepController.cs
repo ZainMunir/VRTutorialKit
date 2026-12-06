@@ -15,7 +15,7 @@ namespace ECDA.VRTutorialKit
             director = GetComponent<BeatDirector>();
             if (director == null)
             {
-                Debug.LogError($"[TutorialStepController] '{name}' has no BeatDirector; the step will never complete.", this);
+                KitLog.Error(this, "has no BeatDirector; the step will never complete.");
                 return;
             }
             director.onFinished.AddListener(CompleteCurrentStep);

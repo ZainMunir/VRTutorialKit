@@ -13,14 +13,14 @@ namespace ECDA.VRTutorialKit
         {
             if (progressProvider == null)
             {
-                Debug.LogError($"[ProgressDrivenEffect] '{name}' is missing a progress provider reference.", this);
+                KitLog.Error(this, "is missing a progress provider reference.");
                 return;
             }
 
             cachedProvider = progressProvider as IProgressProvider;
             if (cachedProvider == null)
             {
-                Debug.LogError($"[ProgressDrivenEffect] '{name}' needs a component implementing {nameof(IProgressProvider)}.", this);
+                KitLog.Error(this, $"needs a component implementing {nameof(IProgressProvider)}.");
             }
         }
 

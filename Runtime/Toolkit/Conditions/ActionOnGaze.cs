@@ -18,7 +18,7 @@ namespace ECDA.VRTutorialKit
             playerCamera = Camera.main;
             if (playerCamera == null)
             {
-                Debug.LogError($"[ActionOnGaze] No main camera in the scene for '{name}'.", this);
+                KitLog.Error(this, "no main camera in the scene.");
             }
         }
 

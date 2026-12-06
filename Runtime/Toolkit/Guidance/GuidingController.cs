@@ -19,7 +19,7 @@ namespace ECDA.VRTutorialKit
         {
             if (leftArrow == null || rightArrow == null)
             {
-                Debug.LogError($"[GuidingController] '{name}' needs both a left and a right arrow assigned.", this);
+                KitLog.Error(this, "needs both a left and a right arrow assigned.");
                 enabled = false;
                 return;
             }

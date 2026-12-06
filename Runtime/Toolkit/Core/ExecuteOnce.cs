@@ -13,7 +13,7 @@ namespace ECDA.VRTutorialKit
         {
             if (hasExecuted)
             {
-                Debug.LogWarning($"[ExecuteOnce] '{name}' already executed; ignoring.", this);
+                KitLog.Warn(this, "already executed; ignoring.");
                 return;
             }
 

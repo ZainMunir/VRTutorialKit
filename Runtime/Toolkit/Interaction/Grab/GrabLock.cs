@@ -27,7 +27,7 @@ namespace ECDA.VRTutorialKit
             parentOrChildren = GetComponent<ParentOrChildrenGrab>();
 
             if (onlyWhileChildrenGrabbable && parentOrChildren == null)
-                Debug.LogWarning($"[{name}] Only While Children Grabbable needs a ParentOrChildrenGrab on this object; the lock stays off.", this);
+                KitLog.Warn(this, "Only While Children Grabbable needs a ParentOrChildrenGrab on this object; the lock stays off.");
         }
 
         private void OnEnable()

@@ -104,7 +104,7 @@ namespace ECDA.VRTutorialKit
 
             if (layer < 0)
             {
-                Debug.LogWarning($"[{name}] Physics layer '{layerName}' does not exist. Add it under Tags & Layers.", this);
+                KitLog.Warn(this, $"physics layer '{layerName}' does not exist. Add it under Tags & Layers.");
                 return;
             }
 

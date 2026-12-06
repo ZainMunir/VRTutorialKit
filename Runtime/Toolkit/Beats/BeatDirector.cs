@@ -55,7 +55,7 @@ namespace ECDA.VRTutorialKit
         {
             if (HasStarted)
             {
-                Debug.LogWarning($"[BeatDirector] '{name}' has already started; ignoring Begin().", this);
+                KitLog.Warn(this, "has already started; ignoring Begin().");
                 return;
             }
             HasStarted = true;
@@ -67,7 +67,7 @@ namespace ECDA.VRTutorialKit
 
             if (startBeat == null)
             {
-                Debug.LogError($"[BeatDirector] '{name}' has no start beat assigned; it will not run.", this);
+                KitLog.Error(this, "has no start beat assigned; it will not run.");
                 return;
             }
 
@@ -103,11 +103,11 @@ namespace ECDA.VRTutorialKit
         {
             if (current == null)
             {
-                Debug.Log($"[BeatDirector] '{name}' has no current beat to skip.", this);
+                KitLog.Info(this, "has no current beat to skip.");
                 return;
             }
 
-            Debug.Log($"[BeatDirector] Skipping beat {step}: {current.name}", current);
+            KitLog.Info(this, $"skipping beat {step}: {current.name}", current);
             current.Complete();
         }
 
@@ -134,7 +134,7 @@ namespace ECDA.VRTutorialKit
                     {
                         if (++steps > MaxStepsPerAdvance)
                         {
-                            Debug.LogError($"[BeatDirector] '{name}' traversed {steps} beats in one advance without pausing (now at '{current.name}'); assuming a cycle in the beat graph. Aborting. Run 'Log Graph' to find it.", current);
+                            KitLog.Error(this, $"traversed {steps} beats in one advance without pausing (now at '{current.name}'); assuming a cycle in the beat graph. Aborting. Run 'Log Graph' to find it.", current);
                             current = null;
                             running.Remove(this);
                             return;
@@ -157,7 +157,7 @@ namespace ECDA.VRTutorialKit
                             continue;
                         }
 
-                        Debug.Log($"[BeatDirector] '{name}' activating beat {++step}: {beat.name}", beat);
+                        KitLog.Info(this, $"activating beat {++step}: {beat.name}", beat);
                         beat.OnCompleted += HandleBeatCompleted;
                         beat.Enter();
                         break;
@@ -180,7 +180,7 @@ namespace ECDA.VRTutorialKit
             HasFinished = true;
             running.Remove(this);
 
-            Debug.Log($"[BeatDirector] '{name}' finished.", this);
+            KitLog.Info(this, "finished.");
             AnyFinished?.Invoke(this);
             onFinished?.Invoke();
         }
@@ -190,7 +190,7 @@ namespace ECDA.VRTutorialKit
             var completed = current;
             completed.OnCompleted -= HandleBeatCompleted;
             completed.Exit();
-            Debug.Log($"[BeatDirector] '{name}' completed beat {step}: {completed.name}", completed);
+            KitLog.Info(this, $"completed beat {step}: {completed.name}", completed);
 
             current = StepFrom(completed);
             Advance();
@@ -202,12 +202,12 @@ namespace ECDA.VRTutorialKit
 
             if (next == from)
             {
-                Debug.LogError($"[BeatDirector] '{from.name}' points at itself; stopping.", from);
+                KitLog.Error(this, $"'{from.name}' points at itself; stopping.", from);
                 return null;
             }
 
             if (next == null && !from.IsEnd)
-                Debug.LogError($"[BeatDirector] '{from.name}' has no next beat and is not marked 'Is End'; treating it as the end. This is almost certainly an unwired beat.", from);
+                KitLog.Error(this, $"'{from.name}' has no next beat and is not marked 'Is End'; treating it as the end. This is almost certainly an unwired beat.", from);
 
             return next;
         }
@@ -217,7 +217,7 @@ namespace ECDA.VRTutorialKit
         {
             var visited = new HashSet<Beat>();
             var queue = new Queue<Beat>();
-            var sb = new StringBuilder($"[BeatDirector] '{name}' graph:\n");
+            var sb = new StringBuilder("graph:\n");
 
             if (startBeat != null) queue.Enqueue(startBeat);
             else sb.AppendLine("  (no start beat assigned)");
@@ -247,7 +247,7 @@ namespace ECDA.VRTutorialKit
                 if (!visited.Contains(beat))
                     sb.AppendLine($"  UNREACHABLE: {beat.name}");
 
-            Debug.Log(sb.ToString(), this);
+            KitLog.Info(this, sb.ToString());
         }
 
 #if UNITY_EDITOR
@@ -263,7 +263,7 @@ namespace ECDA.VRTutorialKit
 
             if (beats.Count == 0)
             {
-                Debug.LogWarning($"[BeatDirector] '{name}' has no child beats to wire.", this);
+                KitLog.Warn(this, "has no child beats to wire.");
                 return;
             }
 
@@ -281,7 +281,7 @@ namespace ECDA.VRTutorialKit
                 UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(beats[i]);
             }
 
-            Debug.Log($"[BeatDirector] '{name}' wired {beats.Count} child beats in order.", this);
+            KitLog.Info(this, $"wired {beats.Count} child beats in order.");
         }
 #endif
     }

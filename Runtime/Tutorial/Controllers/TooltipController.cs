@@ -68,7 +68,7 @@ namespace ECDA.VRTutorialKit
             Callout callout = instance.GetComponent<Callout>();
             if (callout == null)
             {
-                Debug.LogWarning($"[TooltipController] The tooltip prefab on '{name}' has no Callout component.", this);
+                KitLog.Warn(this, "the tooltip prefab has no Callout component.");
                 return;
             }
             callout.SetHandSide(handSide);

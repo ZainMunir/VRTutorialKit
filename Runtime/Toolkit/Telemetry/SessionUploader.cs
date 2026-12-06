@@ -53,7 +53,7 @@ namespace ECDA.VRTutorialKit
             var keyFile = Resources.Load<TextAsset>(ApiKeyResource);
             apiKey = keyFile != null ? keyFile.text.Trim() : string.Empty;
             if (apiKey.Length == 0)
-                Debug.LogWarning($"[SessionUploader] No API key: add Resources/{ApiKeyResource}.txt containing the server's INGEST_KEY. Sessions stay on disk until then.");
+                KitLog.Warn(this, $"no API key: add Resources/{ApiKeyResource}.txt containing the server's INGEST_KEY. Sessions stay on disk until then.");
         }
 
         private void OnEnable()
@@ -158,7 +158,7 @@ namespace ECDA.VRTutorialKit
                                 if (!live)
                                 {
                                     MoveToUploaded(path);
-                                    Debug.Log($"[SessionUploader] Uploaded {sessionId}");
+                                    KitLog.Warn(this, $"uploaded {sessionId}");
                                 }
                                 break;
                             }
@@ -168,12 +168,12 @@ namespace ECDA.VRTutorialKit
                             var noResponse = request.result != UnityWebRequest.Result.ProtocolError;
                             if (noResponse && attempt < MaxAttempts)
                             {
-                                Debug.Log($"[SessionUploader] {sessionId} failed: {request.error}; retrying.");
+                                KitLog.Warn(this, $"{sessionId} failed: {request.error}; retrying.");
                                 yield return new WaitForSecondsRealtime(RetryDelaySeconds);
                                 continue;
                             }
 
-                            Debug.LogWarning($"[SessionUploader] {sessionId} failed: {request.error} {request.downloadHandler.text}");
+                            KitLog.Warn(this, $"{sessionId} failed: {request.error} {request.downloadHandler.text}");
                             // Server unreachable: the rest would fail the same way, try again next time.
                             if (request.result == UnityWebRequest.Result.ConnectionError) stopPass = true;
                             break;
@@ -209,10 +209,10 @@ namespace ECDA.VRTutorialKit
             catch (System.InvalidOperationException e)
             {
                 request.Dispose();
-                Debug.LogWarning(endpoint.StartsWith("http://", System.StringComparison.OrdinalIgnoreCase)
-                    ? $"[SessionUploader] Upload skipped ({e.Message}): the endpoint is http:// and this build does not allow insecure connections. " +
+                KitLog.Warn(this, endpoint.StartsWith("http://", System.StringComparison.OrdinalIgnoreCase)
+                    ? $"upload skipped ({e.Message}): the endpoint is http:// and this build does not allow insecure connections. " +
                       "Set Player Settings > Other Settings > Allow downloads over HTTP > Always allowed, or use an https:// endpoint."
-                    : $"[SessionUploader] Upload skipped: {e.Message}");
+                    : $"upload skipped: {e.Message}");
                 return null;
             }
         }

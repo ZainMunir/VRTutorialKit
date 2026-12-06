@@ -42,7 +42,7 @@ namespace ECDA.VRTutorialKit
             backspaceButton = Bind(root, "Backspace", Backspace);
             submitButton = Bind(root, "Submit", Submit);
 
-            if (display == null) Debug.LogWarning($"[NumberPad] No Label named Display on '{name}'.", this);
+            if (display == null) KitLog.Warn(this, "no Label named Display.");
             Refresh();
         }
 
@@ -63,7 +63,7 @@ namespace ECDA.VRTutorialKit
             var button = root.Q<Button>(buttonName);
             if (button == null)
             {
-                Debug.LogWarning($"[NumberPad] No Button named {buttonName} on '{name}'.", this);
+                KitLog.Warn(this, $"no Button named {buttonName}.");
                 return null;
             }
             button.clicked += action;

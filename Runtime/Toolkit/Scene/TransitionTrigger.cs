@@ -15,7 +15,7 @@ namespace ECDA.VRTutorialKit
             }
             else
             {
-                Debug.LogError($"[TransitionTrigger] No SceneTransitionController in the scene for '{name}'.", this);
+                KitLog.Error(this, "no SceneTransitionController in the scene.");
             }
         }
     }

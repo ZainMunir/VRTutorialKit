@@ -20,7 +20,7 @@ namespace ECDA.VRTutorialKit
         {
             if (player == null)
             {
-                Debug.LogWarning($"[{name}] Missing HapticImpulsePlayer reference.", this);
+                KitLog.Warn(this, "missing HapticImpulsePlayer reference.");
                 return;
             }
             player.SendHapticImpulse(amplitude, duration);

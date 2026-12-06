@@ -73,7 +73,7 @@ namespace ECDA.VRTutorialKit
 
             if (spawnPoint == null || xrOrigin == null)
             {
-                Debug.LogWarning("[SceneTransitionController] Alignment failed: spawn point or XR Origin missing in the new scene.", this);
+                KitLog.Warn(this, "alignment failed: spawn point or XR Origin missing in the new scene.");
                 return;
             }
 

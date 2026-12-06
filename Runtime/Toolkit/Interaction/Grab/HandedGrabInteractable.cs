@@ -167,7 +167,7 @@ namespace ECDA.VRTutorialKit
 
             var text = sb.ToString();
             GUIUtility.systemCopyBuffer = text;
-            Debug.Log($"[HandedGrabInteractable] '{name}' attach poses:\n{text}", this);
+            KitLog.Info(this, $"attach poses:\n{text}");
         }
 
         static void AppendPose(StringBuilder sb, string label, Transform t)

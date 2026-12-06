@@ -18,7 +18,7 @@ namespace ECDA.VRTutorialKit
         {
             if (arrowRenderer == null)
             {
-                Debug.LogError($"[GuidingArrow] '{name}' has no arrow renderer assigned.", this);
+                KitLog.Error(this, "has no arrow renderer assigned.");
                 enabled = false;
                 return;
             }

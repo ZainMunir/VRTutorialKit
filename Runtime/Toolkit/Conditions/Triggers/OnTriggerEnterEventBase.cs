@@ -23,7 +23,7 @@ namespace ECDA.VRTutorialKit
             triggerCollider = GetComponent<Collider>();
             if (!triggerCollider.isTrigger)
             {
-                Debug.LogWarning($"[{GetType().Name}] Collider on '{name}' is not a trigger; setting isTrigger.", this);
+                KitLog.Warn(this, "collider is not a trigger; setting isTrigger.");
                 triggerCollider.isTrigger = true;
             }
         }

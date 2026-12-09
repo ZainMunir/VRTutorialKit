@@ -34,6 +34,11 @@ namespace ECDA.VRTutorialKit
             try
             {
                 AsyncOperation operation = SceneManager.LoadSceneAsync(sceneName);
+                if (operation == null)
+                {
+                    KitLog.Error(this, $"can't load scene '{sceneName}'; check it is in the active build profile's scene list. Staying in the current scene.");
+                    yield break;
+                }
                 operation.allowSceneActivation = false;
 
                 if (fadeScreen != null) yield return fadeScreen.FadeOut();

@@ -63,8 +63,8 @@ namespace ECDA.VRTutorialKit
 
         public void Enter()
         {
-            SetActiveDuringBeat(true);
             AnyEntered?.Invoke(this);
+            SetActiveDuringBeat(true);
             onEnter.Invoke();
             OnEnter();
         }

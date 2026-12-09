@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 
 namespace ECDA.VRTutorialKit
@@ -19,6 +20,16 @@ namespace ECDA.VRTutorialKit
 
         [Tooltip("Turn the objects above off again when the beat is exited. Untick to leave them on once the beat is done.")]
         [SerializeField] private bool deactivateOnExit = true;
+
+        [Header("Events")]
+        [Tooltip("Raised when the beat is entered, after Active During Beat is turned on and before the beat starts waiting.")]
+        [SerializeField] private UnityEvent onEnter;
+
+        [Tooltip("Raised once, when the beat completes.")]
+        [SerializeField] private UnityEvent onCompleted;
+
+        [Tooltip("Raised when the director leaves the beat, before Active During Beat is turned off.")]
+        [SerializeField] private UnityEvent onExit;
 
         public virtual Beat Next => next;
         public bool IsEnd => isEnd;
@@ -43,8 +54,7 @@ namespace ECDA.VRTutorialKit
         public static event Action<Beat> AnyExited;
 
         public abstract void OnEnter();
-        public abstract void OnExit();
-        protected virtual void OnComplete() { }
+        public virtual void OnExit() { }
 
         public void Prepare()
         {
@@ -55,12 +65,14 @@ namespace ECDA.VRTutorialKit
         {
             SetActiveDuringBeat(true);
             AnyEntered?.Invoke(this);
+            onEnter.Invoke();
             OnEnter();
         }
 
         public void Exit()
         {
             OnExit();
+            onExit.Invoke();
             if (deactivateOnExit) SetActiveDuringBeat(false);
             AnyExited?.Invoke(this);
         }
@@ -70,7 +82,7 @@ namespace ECDA.VRTutorialKit
         {
             if (Completed) return;
             Completed = true;
-            OnComplete();
+            onCompleted.Invoke();
             AnyCompleted?.Invoke(this);
             OnCompleted?.Invoke();
         }

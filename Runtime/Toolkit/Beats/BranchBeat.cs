@@ -38,8 +38,6 @@ namespace ECDA.VRTutorialKit
             AnyResolved?.Invoke(this, condition, met, resolved);
         }
 
-        public override void OnExit() { }
-
         private Beat Resolve()
         {
             if (condition == null)

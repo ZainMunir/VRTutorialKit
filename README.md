@@ -123,6 +123,11 @@ last one is exited.
   entered, and off again when it is exited (untick **Deactivate On Exit** to leave them on). Use
   it for the beat's interactables, teleport anchors and guidance. A `GuidanceEscalation` with
   **Start On Enable** in this list runs only while the beat is active.
+- **Events**: `onEnter` (after Active During Beat is turned on, before the beat starts waiting),
+  `onCompleted`, and `onExit` (before Active During Beat is turned off). Use them for whatever the
+  beat changes, such as playing its line or enabling a component, so the sequence shows it in one
+  place. A `BranchBeat` passes straight through: its `onEnter` and `onExit` fire together, and
+  `onCompleted` never does.
 - `Complete()`, to finish the beat. Call it from any UnityEvent, such as a condition's `onAction`.
   Calling it again does nothing. **Complete Beat** in the component's menu does the same.
 
@@ -130,7 +135,7 @@ last one is exited.
 
 | Component | Completes when | Use for |
 |---|---|---|
-| `EventBeat` | something calls `Complete()`, or straight after `onEnter` with **Complete On Enter** | Most beats. `onEnter`, `onCompleted` and `onExit` hook up anything else |
+| `EventBeat` | something calls `Complete()`, or straight after `onEnter` with **Complete On Enter** | Beats finished from outside, such as by a line ending or a button press, and setup-only beats |
 | `ConditionBeat` | its condition (any `ConditionSourceBase`) is met; at once if it already is | Waiting for a gaze, an orientation, a button press or a tween to finish, several at once with `ActionOnAllConditions`, or anything else through `ManualConditionSource` set from an event |
 | `AllOfBeat` | every beat in **Parts** has completed. All parts are entered together | Tasks that can be done in any order. Parts don't need **Next** |
 | `BranchBeat` | at once: it checks its condition and goes to **If True** or **If False** (**Invert** swaps them) | Choices. Its **Next** is ignored |

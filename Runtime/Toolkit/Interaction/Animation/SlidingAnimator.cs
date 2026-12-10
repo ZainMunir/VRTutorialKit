@@ -6,7 +6,8 @@ namespace ECDA.VRTutorialKit
     {
         [Header("Sliding")]
         public Vector3 openDirection = Vector3.forward;
-        [Range(0, 1)] public float openFraction = 0.6f;
+        [Tooltip("How far the object slides, as a multiple of its own length along Open Direction. Values above 1 slide it past its full length.")]
+        [Min(0)] public float openFraction = 0.6f;
 
         private Vector3 closedPosition;
         private Vector3 openPosition;

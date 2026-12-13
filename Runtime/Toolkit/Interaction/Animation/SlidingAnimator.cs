@@ -8,6 +8,8 @@ namespace ECDA.VRTutorialKit
         public Vector3 openDirection = Vector3.forward;
         [Tooltip("How far the object slides, as a multiple of its own length along Open Direction. Values above 1 slide it past its full length.")]
         [Min(0)] public float openFraction = 0.6f;
+        [Tooltip("If above 0, slides exactly this far in the parent's units and Open Fraction is ignored. For small exact travel, like a trigger or a button.")]
+        [Min(0)] public float openDistance = 0f;
 
         private Vector3 closedPosition;
         private Vector3 openPosition;
@@ -24,6 +26,12 @@ namespace ECDA.VRTutorialKit
 
         private void CalculateOpenPosition()
         {
+            if (openDistance > 0f)
+            {
+                openPosition = closedPosition + openDirection.normalized * openDistance;
+                return;
+            }
+
             Renderer renderer = GetComponent<Renderer>();
             float length = 1f; // default
             if (renderer != null)

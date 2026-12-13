@@ -19,6 +19,10 @@ namespace ECDA.VRTutorialKit
         [Header("Animation")]
         [Tooltip("Animations per second: a pose change takes 1/speed seconds. 0 snaps instantly.")]
         public float speed = 2f;
+        [Tooltip("Let a new state cut into an animation that is still playing, turning it around from wherever it is. " +
+                 "Leave off for doors, where a second press mid-swing should be ignored. Turn on for anything that " +
+                 "follows a held input, such as a trigger, so letting go early is never missed.")]
+        public bool interruptible = false;
 
         [Header("Preview")]
         [Tooltip("Seconds the preview holds the open pose before reverting.")]
@@ -63,7 +67,9 @@ namespace ECDA.VRTutorialKit
 
         public void SetState(bool open)
         {
-            if (isAnimating || isOpen == open) return;
+            if (isOpen == open) return;
+            // Subclasses start each animation from the current pose, so cutting in never drifts.
+            if (isAnimating && !interruptible) return;
             isOpen = open;
             Play(open, revertAfterwards: false);
         }

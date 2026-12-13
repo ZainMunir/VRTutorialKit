@@ -7,12 +7,12 @@ namespace ECDA.VRTutorialKit
     {
         // Marker class for BouncingArrow
         public TargetTag targetTag;
+        // Shows where the arrow appears: a dot here, with an arrow coming down onto it along this object's up.
         void OnDrawGizmos()
         {
-            Gizmos.color = Color.red;
-            Gizmos.DrawLine(transform.position, transform.position + transform.up * 0.1f);
-
-            Gizmos.DrawSphere(transform.position, 0.01f);
+            Vector3 position = transform.position;
+            KitGizmos.Arrow(position + transform.up * 0.1f, position, GizmoColors.TargetPoint);
+            KitGizmos.Sphere(position, 0.01f, GizmoColors.TargetPoint, solid: true);
         }
 
         public bool ValidTarget(TargetTag tag)

@@ -26,9 +26,9 @@ namespace ECDA.VRTutorialKit
 
         private void OnDrawGizmosSelected()
         {
-            Gizmos.color = Color.cyan;
-            Gizmos.DrawWireSphere(transform.position, 0.2f);
-            Gizmos.DrawLine(transform.position, transform.position + Vector3.up * 0.5f);
+            Vector3 position = transform.position;
+            KitGizmos.Sphere(position, 0.2f, GizmoColors.Target);
+            KitGizmos.Line(position, position + Vector3.up * 0.5f, GizmoColors.Target);
         }
     }
 }

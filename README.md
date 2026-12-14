@@ -253,6 +253,7 @@ seen.
 |---|---|---|
 | `session_start` | `profile`, `project`, `appVersion`, `device`, `scene`, `locale`, `isEditor` | `SessionLogger` |
 | `session_end`, `app_paused`, `app_resumed` | none | `SessionLogger` |
+| `app_focus_lost`, `app_focus_gained` | none; written when the Quest system menu opens and closes, and around every pause (in the Editor, also when the Game view loses focus) | `SessionLogger` |
 | `scene_loaded` | `scene` | `SessionLogger` |
 | `locale_changed` | `locale` (e.g. `en`, `nl`), only when the language is switched | `SessionLogger` |
 | `participant_profile` | `participantNumber`, `linkId` | `ParticipantProfile` |

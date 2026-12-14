@@ -122,6 +122,13 @@ namespace ECDA.VRTutorialKit
             Log(paused ? "app_paused" : "app_resumed");
         }
 
+        private void OnApplicationFocus(bool focused)
+        {
+            // Quest's system menu takes focus without pausing; the app keeps running behind it.
+            // A pause also loses focus, so app_focus_lost comes before every app_paused.
+            Log(focused ? "app_focus_gained" : "app_focus_lost");
+        }
+
         private void OnApplicationQuit() => EndSession();
 
         private void OnSceneLoaded(Scene scene, LoadSceneMode mode)

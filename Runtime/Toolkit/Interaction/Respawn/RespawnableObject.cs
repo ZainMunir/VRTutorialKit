@@ -1,11 +1,13 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.Events;
+using UnityEngine.XR.Interaction.Toolkit;
+using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 namespace ECDA.VRTutorialKit
 {
-
     public class RespawnableObject : MonoBehaviour
     {
         public enum Cause { Direct, LeftVolume, Idle }
@@ -19,6 +21,9 @@ namespace ECDA.VRTutorialKit
         private Quaternion spawnRotation;
         private Vector3 spawnScale;
         private Rigidbody body;
+        private XRGrabInteractable grab;
+        private int releasedFrame = -1;
+        private Coroutine pending;
         public TargetTag targetTag;
 
         public UnityEvent onRespawn;
@@ -30,6 +35,23 @@ namespace ECDA.VRTutorialKit
         private void Awake()
         {
             body = GetComponent<Rigidbody>();
+            grab = GetComponentInParent<XRGrabInteractable>();
+        }
+
+        private void OnEnable()
+        {
+            if (grab != null) grab.selectExited.AddListener(OnSelectExited);
+        }
+
+        private void OnDisable()
+        {
+            if (grab != null) grab.selectExited.RemoveListener(OnSelectExited);
+            pending = null; // coroutines stop with the object
+        }
+
+        private void OnSelectExited(SelectExitEventArgs args)
+        {
+            if (!grab.isSelected) releasedFrame = Time.frameCount;
         }
 
         private void Start()
@@ -62,6 +84,25 @@ namespace ECDA.VRTutorialKit
         public void Respawn() => Respawn(Cause.Direct);
 
         public void Respawn(Cause cause)
+        {
+            if (releasedFrame == Time.frameCount && isActiveAndEnabled)
+            {
+                // A second request in the same frame joins the first.
+                if (pending == null) pending = StartCoroutine(RespawnNextFrame(cause));
+                return;
+            }
+
+            RespawnNow(cause);
+        }
+
+        private IEnumerator RespawnNextFrame(Cause cause)
+        {
+            yield return null;
+            pending = null;
+            RespawnNow(cause);
+        }
+
+        private void RespawnNow(Cause cause)
         {
             // Reset Physics
             if (body != null && !body.isKinematic)

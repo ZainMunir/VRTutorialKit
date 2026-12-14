@@ -77,6 +77,7 @@ namespace ECDA.VRTutorialKit
                 project = Application.productName,
                 appVersion = Application.version,
                 device = SystemInfo.deviceModel,
+                deviceId = SystemInfo.deviceUniqueIdentifier,
                 scene = SceneManager.GetActiveScene().name,
                 locale = LocaleCode(LocalizationSettings.SelectedLocale),
                 isEditor = Application.isEditor,
@@ -150,7 +151,7 @@ namespace ECDA.VRTutorialKit
         private struct SessionInfo
         {
             public ParticipantProfile.Snapshot profile;
-            public string project, appVersion, device, scene, locale;
+            public string project, appVersion, device, deviceId, scene, locale;
             public bool isEditor;
         }
 

@@ -259,11 +259,7 @@ namespace ECDA.VRTutorialKit
         private void WireChildrenInOrder()
         {
             var beats = new List<Beat>();
-            foreach (Transform child in transform)
-            {
-                var beat = child.GetComponent<Beat>();
-                if (beat != null) beats.Add(beat);
-            }
+            CollectChildBeatsInOrder(transform, beats);
 
             if (beats.Count == 0)
             {
@@ -286,6 +282,18 @@ namespace ECDA.VRTutorialKit
             }
 
             KitLog.Info(this, $"wired {beats.Count} child beats in order.");
+        }
+
+        // Depth-first in hierarchy order. Objects without a Beat are treated as folders and searched;
+        // a beat's own children are left alone (they may be its parts, e.g. an AllOfBeat).
+        private static void CollectChildBeatsInOrder(Transform parent, List<Beat> beats)
+        {
+            foreach (Transform child in parent)
+            {
+                var beat = child.GetComponent<Beat>();
+                if (beat != null) beats.Add(beat);
+                else CollectChildBeatsInOrder(child, beats);
+            }
         }
 #endif
     }

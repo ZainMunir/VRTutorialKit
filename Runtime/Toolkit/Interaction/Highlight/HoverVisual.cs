@@ -16,8 +16,24 @@ namespace ECDA.VRTutorialKit
         private Renderer[] renderers = new Renderer[0];
         private readonly List<BrightenedMaterial> brightened = new List<BrightenedMaterial>();
         private bool isHovered;
+        private bool hoverRequested;
 
         [SerializeField] private GameObject gameObjectsToHighlightRoot;
+
+        [Tooltip("Optional: only brighten while this is grabbable, so a locked object that hands can still hover doesn't look takeable.")]
+        [SerializeField] private GrabbableToggle onlyWhileGrabbable;
+
+        private void OnEnable()
+        {
+            if (onlyWhileGrabbable != null) onlyWhileGrabbable.onGrabbableChanged.AddListener(OnGrabbableChanged);
+        }
+
+        private void OnDisable()
+        {
+            if (onlyWhileGrabbable != null) onlyWhileGrabbable.onGrabbableChanged.RemoveListener(OnGrabbableChanged);
+        }
+
+        private void OnGrabbableChanged(bool grabbable) => ApplyHover();
 
         void Start()
         {
@@ -30,6 +46,13 @@ namespace ECDA.VRTutorialKit
 
         public void SetHover(bool hovered)
         {
+            hoverRequested = hovered;
+            ApplyHover();
+        }
+
+        private void ApplyHover()
+        {
+            bool hovered = hoverRequested && (onlyWhileGrabbable == null || onlyWhileGrabbable.IsGrabbable);
             if (isHovered == hovered) return;
             isHovered = hovered;
 

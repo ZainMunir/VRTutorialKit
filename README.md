@@ -123,6 +123,9 @@ last one is exited.
   entered, and off again when it is exited (untick **Deactivate On Exit** to leave them on). Use
   it for the beat's interactables, teleport anchors and guidance. A `GuidanceEscalation` with
   **Start On Enable** in this list runs only while the beat is active.
+- **Locked During Beat**: `GrabbableGroup`s locked when this beat is entered and unlocked when it
+  is exited, such as the objects to put down while the player makes a choice. The beat locks in its own
+  name, so it never lifts a lock the group has from elsewhere.
 - **Events**: `onEnter` (after Active During Beat is turned on, before the beat starts waiting),
   `onCompleted`, and `onExit` (before Active During Beat is turned off). Use them for whatever the
   beat changes, such as playing its line or enabling a component, so the sequence shows it in one
@@ -143,6 +146,23 @@ last one is exited.
 `ConditionalEvent` isn't a beat: it fires `onTrue` or `onFalse` when `Evaluate()` is called, for
 a one-off check inside any event.
 
+`Nudge` isn't a beat either: its `Play()` raises `onPlay` only while the nudge is active, at most
+once per **Cooldown** and up to **Max Plays** times. Point one event (a refused grab, say) at
+several nudges, each in the Active During Beat of the beat it belongs to, and only the current
+beat's line plays.
+
+### Locking grabs
+
+`GrabbableToggle` keeps its own setting (`SetGrabbable`) apart from locks. `Lock(reason)` and
+`Unlock(reason)` work per reason, and the object is grabbable only while its setting is on and no
+reason locks it. A lock that lands while a hand holds the object makes the hand let go; wire
+`onDroppedByLock` to `RespawnableObject.Respawn` to send it back. With **Hoverable While Locked**,
+hands can still hover a locked object, so `RefusedGrabEvent` can hear a grab attempt, and a
+`HoverVisual` with **Only While Grabbable** set doesn't brighten it.
+
+`GrabbableGroup` locks every toggle under it. Toggles join when they wake up, so objects
+instantiated under it later join too, and they stay members while held.
+
 ### Worth knowing
 
 - A beat completes once. If something completes a beat before the director reaches it (a door
@@ -154,7 +174,7 @@ a one-off check inside any event.
 - **Skip Current Beat** in the director's menu completes the current beat. With
   `BeatDirectorDebug` in the scene, **N** does the same for the most recently started director
   (editor and development builds only).
-- `BeatSessionLog` records directors, beats, branches and guidance (see
+- `BeatSessionLog` records directors, beats, branches, guidance and nudges (see
   [What gets logged](#what-gets-logged)). In the editor, each beat activating and completing is
   also logged to the console.
 
@@ -273,6 +293,7 @@ seen.
 | `guidance_started` | `guidance` | `BeatSessionLog` |
 | `guidance_escalated` | `guidance`, `level` (from 1), `provider`, `seconds` since started | `BeatSessionLog` |
 | `guidance_stopped` | `guidance`, `level` reached, `seconds` | `BeatSessionLog` |
+| `nudge_played` | `nudge`, `plays` so far | `BeatSessionLog` |
 | `grab` | `target`, `hand` (`left`, `right`, `none`), `via` (`near`, `far`, `poke`, `gaze`) | `InteractionSessionLog` |
 | `release` | `target`, `hand`, `via`, `seconds` held, `canceled` | `InteractionSessionLog` |
 | `socket_placed` | `target`, `socket` | `InteractionSessionLog` |

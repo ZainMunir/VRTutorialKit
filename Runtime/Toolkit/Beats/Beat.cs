@@ -21,6 +21,10 @@ namespace ECDA.VRTutorialKit
         [Tooltip("Turn the objects above off again when the beat is exited. Untick to leave them on once the beat is done.")]
         [SerializeField] private bool deactivateOnExit = true;
 
+        [Header("Locked During Beat")]
+        [Tooltip("Locked when this beat is entered and unlocked when it is exited. The beat locks in its own name, so it never lifts a lock the group has from elsewhere (Locked On Start, Lock()).")]
+        [SerializeField] private List<GrabbableGroup> lockedDuringBeat = new List<GrabbableGroup>();
+
         [Header("Events")]
         [Tooltip("Raised when the beat is entered, after Active During Beat is turned on and before the beat starts waiting.")]
         [SerializeField] private UnityEvent onEnter;
@@ -65,6 +69,7 @@ namespace ECDA.VRTutorialKit
         {
             AnyEntered?.Invoke(this);
             SetActiveDuringBeat(true);
+            SetLockedDuringBeat(true);
             onEnter.Invoke();
             OnEnter();
         }
@@ -74,6 +79,7 @@ namespace ECDA.VRTutorialKit
             OnExit();
             onExit.Invoke();
             if (deactivateOnExit) SetActiveDuringBeat(false);
+            SetLockedDuringBeat(false);
             AnyExited?.Invoke(this);
         }
 
@@ -92,6 +98,16 @@ namespace ECDA.VRTutorialKit
             for (int i = 0; i < activeDuringBeat.Count; i++)
             {
                 if (activeDuringBeat[i] != null) activeDuringBeat[i].SetActive(active);
+            }
+        }
+
+        private void SetLockedDuringBeat(bool locked)
+        {
+            for (int i = 0; i < lockedDuringBeat.Count; i++)
+            {
+                if (lockedDuringBeat[i] == null) continue;
+                if (locked) lockedDuringBeat[i].Lock(this);
+                else lockedDuringBeat[i].Unlock(this);
             }
         }
 

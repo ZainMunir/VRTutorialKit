@@ -14,7 +14,7 @@ namespace ECDA.VRTutorialKit
         [Tooltip("Branches taken and conditional events evaluated. Conditions changing are logged by InteractionSessionLog.")]
         [SerializeField] private bool logConditions = true;
 
-        [Tooltip("Guidance escalations starting, escalating and stopping.")]
+        [Tooltip("Guidance escalations starting, escalating and stopping; nudges playing.")]
         [SerializeField] private bool logGuidance = true;
 
         private static double Now => Time.realtimeSinceStartupAsDouble;
@@ -46,6 +46,7 @@ namespace ECDA.VRTutorialKit
                 GuidanceEscalation.AnyStarted += OnGuidanceStarted;
                 GuidanceEscalation.AnyEscalated += OnGuidanceEscalated;
                 GuidanceEscalation.AnyStopped += OnGuidanceStopped;
+                Nudge.AnyPlayed += OnNudgePlayed;
             }
         }
 
@@ -61,6 +62,7 @@ namespace ECDA.VRTutorialKit
             GuidanceEscalation.AnyStarted -= OnGuidanceStarted;
             GuidanceEscalation.AnyEscalated -= OnGuidanceEscalated;
             GuidanceEscalation.AnyStopped -= OnGuidanceStopped;
+            Nudge.AnyPlayed -= OnNudgePlayed;
         }
 
         private void OnDirectorStarted(BeatDirector director)
@@ -141,6 +143,9 @@ namespace ECDA.VRTutorialKit
             guidanceStartedAt.Remove(guidance);
         }
 
+        private void OnNudgePlayed(Nudge nudge) =>
+            Log("nudge_played", new NudgeInfo { nudge = nudge.name, plays = nudge.Plays });
+
         private static BeatDirector DirectorOf(Beat beat)
         {
             foreach (var director in BeatDirector.Running)
@@ -205,6 +210,13 @@ namespace ECDA.VRTutorialKit
         {
             public string beat, condition, next;
             public bool met;
+        }
+
+        [Serializable]
+        private struct NudgeInfo
+        {
+            public string nudge;
+            public int plays;
         }
 
         [Serializable]

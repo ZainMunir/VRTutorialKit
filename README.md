@@ -139,7 +139,7 @@ last one is exited.
 | Component | Completes when | Use for |
 |---|---|---|
 | `EventBeat` | something calls `Complete()`, or straight after `onEnter` with **Complete On Enter** | Beats finished from outside, such as by a line ending or a button press, and setup-only beats |
-| `ConditionBeat` | its condition (any `ConditionSourceBase`) is met; at once if it already is | Waiting for a gaze, an orientation, a button press or a tween to finish, several at once with `ActionOnAllConditions`, or anything else through `ManualConditionSource` set from an event |
+| `ConditionBeat` | its condition (any `ConditionSourceBase`) is met; at once if it already is | Waiting for a gaze, an orientation, a button press or a tween to finish, several at once with `ActionOnAllConditions` or any one of several with `ActionOnAnyCondition`, or anything else through `ManualConditionSource` set from an event |
 | `AllOfBeat` | every beat in **Parts** has completed. All parts are entered together | Tasks that can be done in any order. Parts don't need **Next** |
 | `BranchBeat` | at once: it checks its condition and goes to **If True** or **If False** (**Invert** swaps them) | Choices. Its **Next** is ignored |
 
@@ -156,9 +156,9 @@ beat's line plays.
 `GrabbableToggle` keeps its own setting (`SetGrabbable`) apart from locks. `Lock(reason)` and
 `Unlock(reason)` work per reason, and the object is grabbable only while its setting is on and no
 reason locks it. A lock that lands while a hand holds the object makes the hand let go; wire
-`onDroppedByLock` to `RespawnableObject.Respawn` to send it back. With **Hoverable While Locked**,
+`onDroppedByLock` to `RespawnableObject.Respawn` to send it back. With **Reachable While Locked**,
 hands can still hover a locked object, so `RefusedGrabEvent` can hear a grab attempt, and a
-`HoverVisual` with **Only While Grabbable** set doesn't brighten it.
+`HoverVisual` with **Highlight Only While Grabbable** ticked doesn't brighten it.
 
 `GrabbableGroup` locks every toggle under it. Toggles join when they wake up, so objects
 instantiated under it later join too, and they stay members while held.

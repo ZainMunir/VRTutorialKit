@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace ECDA.VRTutorialKit
 {
@@ -20,17 +21,28 @@ namespace ECDA.VRTutorialKit
 
         [SerializeField] private GameObject gameObjectsToHighlightRoot;
 
-        [Tooltip("Optional: only brighten while this is grabbable, so a locked object that hands can still hover doesn't look takeable.")]
-        [SerializeField] private GrabbableToggle onlyWhileGrabbable;
+        [Tooltip("Only brighten while the object is grabbable, so a locked object that hands can still reach doesn't look takeable.")]
+        [SerializeField] private bool highlightOnlyWhileGrabbable;
+
+        [Tooltip("The GrabbableToggle that Highlight Only While Grabbable checks. Leave empty to use the one on this object or above it.")]
+        [SerializeField] private GrabbableToggle grabbableToggle;
+
+        private void Awake()
+        {
+            if (!highlightOnlyWhileGrabbable || grabbableToggle != null) return;
+            grabbableToggle = GetComponentInParent<GrabbableToggle>();
+            if (grabbableToggle == null)
+                KitLog.Warn(this, "has Highlight Only While Grabbable on but no GrabbableToggle to check; it highlights as usual.");
+        }
 
         private void OnEnable()
         {
-            if (onlyWhileGrabbable != null) onlyWhileGrabbable.onGrabbableChanged.AddListener(OnGrabbableChanged);
+            if (highlightOnlyWhileGrabbable && grabbableToggle != null) grabbableToggle.onGrabbableChanged.AddListener(OnGrabbableChanged);
         }
 
         private void OnDisable()
         {
-            if (onlyWhileGrabbable != null) onlyWhileGrabbable.onGrabbableChanged.RemoveListener(OnGrabbableChanged);
+            if (grabbableToggle != null) grabbableToggle.onGrabbableChanged.RemoveListener(OnGrabbableChanged);
         }
 
         private void OnGrabbableChanged(bool grabbable) => ApplyHover();
@@ -52,7 +64,8 @@ namespace ECDA.VRTutorialKit
 
         private void ApplyHover()
         {
-            bool hovered = hoverRequested && (onlyWhileGrabbable == null || onlyWhileGrabbable.IsGrabbable);
+            bool hovered = hoverRequested &&
+                (!highlightOnlyWhileGrabbable || grabbableToggle == null || grabbableToggle.IsGrabbable);
             if (isHovered == hovered) return;
             isHovered = hovered;
 

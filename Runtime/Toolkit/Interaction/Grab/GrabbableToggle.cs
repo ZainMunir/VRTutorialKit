@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Filtering;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -28,9 +29,9 @@ namespace ECDA.VRTutorialKit
         [SerializeField, UnityLayer] private string notGrabbablePhysicsLayer = "Ignore Raycast";
         [SerializeField] private bool disableCollisionsWhileSocketed = true;
 
-        [Tooltip("While locked, hands can still hover this but not take it, so a RefusedGrabEvent can hear the attempt. " +
-                 "Untick to make it fully unreachable while locked, as when its own setting is off.")]
-        [SerializeField] private bool hoverableWhileLocked;
+        [Tooltip("While locked, hands can still reach this (hover it, try to take it) but not take it, so a RefusedGrabEvent " +
+                 "can hear the attempt. Untick to make it fully unreachable while locked, as when its own setting is off.")]
+        [SerializeField] private bool reachableWhileLocked;
 
         public UnityEvent<bool> onGrabbableChanged;
 
@@ -48,12 +49,12 @@ namespace ECDA.VRTutorialKit
         public bool IsGrabbable => grabbable && locks.Count == 0;
 
         public bool IsLocked => locks.Count > 0;
-        public bool HoverableWhileLocked => hoverableWhileLocked;
+        public bool ReachableWhileLocked => reachableWhileLocked;
 
-        // Locked objects that stay hoverable keep their grabbable layers; the select filter refuses them instead.
-        private bool Reachable => grabbable && (locks.Count == 0 || hoverableWhileLocked);
+        // Locked objects that stay reachable keep their grabbable layers; the select filter refuses them instead.
+        private bool Reachable => grabbable && (locks.Count == 0 || reachableWhileLocked);
 
-        public bool canProcess => isActiveAndEnabled && hoverableWhileLocked;
+        public bool canProcess => isActiveAndEnabled && reachableWhileLocked;
 
         public bool IsSocketed
         {
@@ -207,7 +208,8 @@ namespace ECDA.VRTutorialKit
             if (!disableCollisionsWhileSocketed || body == null)
                 return;
 
-            body.detectCollisions = IsGrabbable || !IsSocketed;
+            // A locked object that stays reachable keeps its collisions: hands find it through its colliders.
+            body.detectCollisions = Reachable || !IsSocketed;
         }
 
         private void HandleSelectEntered(SelectEnterEventArgs args)

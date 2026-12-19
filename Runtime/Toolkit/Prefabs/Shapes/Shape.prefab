@@ -434,7 +434,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6c43262f1d8c9da4aa014cf7402f12d0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.HoverVisual
-  gameObjectsToHighlightRoot: {fileID: 0}
+  gameObjectsToHighlightRoot: {fileID: 4016998538935985753}
+  highlightOnlyWhileGrabbable: 1
+  grabbableToggle: {fileID: 3711731113330306998}
 --- !u!114 &-8230707300246142760
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -447,9 +449,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 005dc6ce222dd99449c628bdf8cdb888, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtutorialkit::ECDA.VRTutorialKit.RespawnableObject
-  m_SpawnPointOverride: {fileID: 0}
-  m_FollowSpawnPoint: 0
-  m_ResetScale: 0
+  spawnPointOverride: {fileID: 0}
+  followSpawnPoint: 0
+  resetScale: 0
   targetTag: {fileID: 0}
   onRespawn:
     m_PersistentCalls:
@@ -504,6 +506,10 @@ MonoBehaviour:
   grabbablePhysicsLayer: Default
   notGrabbablePhysicsLayer: Ignore Raycast
   disableCollisionsWhileSocketed: 1
+  reachableWhileLocked: 0
   onGrabbableChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  onDroppedByLock:
     m_PersistentCalls:
       m_Calls: []

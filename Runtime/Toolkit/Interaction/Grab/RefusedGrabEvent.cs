@@ -10,7 +10,7 @@ namespace ECDA.VRTutorialKit
 {
     /// <summary>
     /// Raises On Refused when a hand tries to grab this while a lock stops it: the hand hovers it and presses grab.
-    /// Needs Hoverable While Locked on the GrabbableToggle; otherwise a locked object can't be hovered and nothing is heard.
+    /// Needs Reachable While Locked on the GrabbableToggle; otherwise a locked object can't be hovered and nothing is heard.
     /// </summary>
     [RequireComponent(typeof(GrabbableToggle))]
     public class RefusedGrabEvent : MonoBehaviour
@@ -28,8 +28,8 @@ namespace ECDA.VRTutorialKit
             toggle = GetComponent<GrabbableToggle>();
             grabInteractable = toggle.GrabInteractable != null ? toggle.GrabInteractable : GetComponent<XRGrabInteractable>();
 
-            if (!toggle.HoverableWhileLocked)
-                KitLog.Warn(this, "needs Hoverable While Locked on the GrabbableToggle; without it a locked object can't be hovered and no attempt is heard.");
+            if (!toggle.ReachableWhileLocked)
+                KitLog.Warn(this, "needs Reachable While Locked on the GrabbableToggle; without it a locked object can't be hovered and no attempt is heard.");
         }
 
         private void OnEnable()

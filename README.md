@@ -139,12 +139,18 @@ last one is exited.
 | Component | Completes when | Use for |
 |---|---|---|
 | `EventBeat` | something calls `Complete()`, or straight after `onEnter` with **Complete On Enter** | Beats finished from outside, such as by a line ending or a button press, and setup-only beats |
-| `ConditionBeat` | its condition (any `ConditionSourceBase`) is met; at once if it already is | Waiting for a gaze, an orientation, a button press or a tween to finish, several at once with `ActionOnAllConditions` or any one of several with `ActionOnAnyCondition`, or anything else through `ManualConditionSource` set from an event |
+| `ConditionBeat` | its condition (any `ConditionSourceBase`) is met; at once if it already is | Waiting for a gaze, an orientation, a button press, the player being in an area (`ActionOnPlayerInVolume`) or a tween to finish, several at once with `ActionOnAllConditions` or any one of several with `ActionOnAnyCondition`, or anything else through `ManualConditionSource` set from an event |
 | `AllOfBeat` | every beat in **Parts** has completed. All parts are entered together | Tasks that can be done in any order. Parts don't need **Next** |
 | `BranchBeat` | at once: it checks its condition and goes to **If True** or **If False** (**Invert** swaps them) | Choices. Its **Next** is ignored |
 
 `ConditionalEvent` isn't a beat: it fires `onTrue` or `onFalse` when `Evaluate()` is called, for
 a one-off check inside any event.
+
+`ConditionStateEvents` isn't a beat either: it follows a condition both ways, raising `onMet`,
+`onUnmet` and `onChanged(bool)` whenever the state changes, and the current state when it's turned
+on. Use it for things that should undo themselves when the condition stops being met, such as a
+pad that turns while the player is on a balcony (`ActionOnPlayerInVolume`) and turns back when
+they leave: bind `onChanged` to `HingeAnimator.SetState`. Put it on the object it drives.
 
 `Nudge` isn't a beat either: its `Play()` raises `onPlay` only while the nudge is active, at most
 once per **Cooldown** and up to **Max Plays** times. Point one event (a refused grab, say) at

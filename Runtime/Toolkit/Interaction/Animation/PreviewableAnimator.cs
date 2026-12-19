@@ -21,7 +21,8 @@ namespace ECDA.VRTutorialKit
         public float speed = 2f;
         [Tooltip("Let a new state cut into an animation that is still playing, turning it around from wherever it is. " +
                  "Leave off for doors, where a second press mid-swing should be ignored. Turn on for anything that " +
-                 "follows a held input, such as a trigger, so letting go early is never missed.")]
+                 "follows a held input, such as a trigger, so letting go early is never missed, and for buttons " +
+                 "driven by Pulse, so a press while one is springing back is counted.")]
         public bool interruptible = false;
 
         [Header("Preview")]
@@ -37,6 +38,8 @@ namespace ECDA.VRTutorialKit
         protected bool isAnimating = false;
 
         private Coroutine activeRoutine;
+        // Set by Pulse: close again as soon as the open pose is reached.
+        private bool closeWhenOpened;
 
         public bool IsOpen => isOpen;
 
@@ -71,7 +74,35 @@ namespace ECDA.VRTutorialKit
             // Subclasses start each animation from the current pose, so cutting in never drifts.
             if (isAnimating && !interruptible) return;
             isOpen = open;
+            if (!open) closeWhenOpened = false;
             Play(open, revertAfterwards: false);
+        }
+
+        /// <summary>
+        /// Opens, then closes again as soon as the open pose is reached: a press that always plays out in full,
+        /// however short the input, such as a button. Raises OnOpened as it starts down, like SetState(true).
+        /// Pulsing while it is opening changes nothing; pulsing while it closes turns it around if Interruptible
+        /// is on and is ignored if not. In edit mode it plays the preview instead.
+        /// </summary>
+        public void Pulse()
+        {
+            if (!Application.isPlaying)
+            {
+                Preview();
+                return;
+            }
+
+            SetState(true);
+            closeWhenOpened = isOpen; // false if the open was refused (closing and not Interruptible)
+
+            // Already resting open, e.g. left there by SetState(true): it has arrived, so close now.
+            if (closeWhenOpened && !isAnimating) CloseAfterPulse();
+        }
+
+        private void CloseAfterPulse()
+        {
+            closeWhenOpened = false;
+            SetState(false);
         }
 
         protected void Play(bool open, bool revertAfterwards)
@@ -120,7 +151,11 @@ namespace ECDA.VRTutorialKit
             isAnimating = false;
             activeRoutine = null;
 
-            if (!revertAfterwards) yield break;
+            if (!revertAfterwards)
+            {
+                if (open && closeWhenOpened) CloseAfterPulse();
+                yield break;
+            }
 
             yield return new WaitForSeconds(previewHoldDuration);
             ApplyRevertState(revertState);
@@ -128,6 +163,11 @@ namespace ECDA.VRTutorialKit
 
         private void OnDisable()
         {
+            // Turning the object off stops its coroutines; without this an animation that was cut short would
+            // count as still playing, and a non-interruptible animator would refuse every state after.
+            activeRoutine = null;
+            isAnimating = false;
+            closeWhenOpened = false;
 #if UNITY_EDITOR
             StopEditorPlay();
 #endif

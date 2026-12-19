@@ -906,7 +906,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6e21ee70c8445904a80b19f3129a58bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.ToggleAction
-  actionOne:
+  onFirst:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 7533324536688374962}
@@ -957,7 +957,7 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
-  actionTwo:
+  onSecond:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 3808616477839647363}
@@ -1089,6 +1089,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: ecda.vrtoolkit::ECDA.VRTutorialKit.ChangeMaterialAction
   newMaterial: {fileID: 2100000, guid: 197ff8ca9b6e5d0429613ba4b4e8f275, type: 2}
+  targetRenderer: {fileID: 0}
+  materialIndex: 0
 --- !u!4 &6586139302129759761 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 100c738dadd1b7f4aac3b01363d9c8e2, type: 3}
@@ -1146,84 +1148,40 @@ PrefabInstance:
       propertyPath: m_Name
       value: SimpleInteractorButton
       objectReference: {fileID: 0}
-    - target: {fileID: 4377208298801608985, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: distance
-      value: 0.006
-      objectReference: {fileID: 0}
-    - target: {fileID: 4377208298801608985, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: duration
-      value: 0.2
-      objectReference: {fileID: 0}
     - target: {fileID: 6095755036461367545, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
       propertyPath: 'm_Colliders.Array.data[0]'
       value: 
       objectReference: {fileID: 9162081216956667159}
-    - target: {fileID: 8898701153809615103, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.size
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8898701153809615103, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
+    - target: {fileID: 7587944383208868758, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
+      propertyPath: OnOpened.m_PersistentCalls.m_Calls.Array.size
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 8898701153809615103, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[3].m_Target
+    - target: {fileID: 7587944383208868758, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
+      propertyPath: OnOpenChanged.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7587944383208868758, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
+      propertyPath: OnOpened.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7587944383208868758, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
+      propertyPath: OnOpened.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 4437814762174657868}
-    - target: {fileID: 8898701153809615103, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
+    - target: {fileID: 7587944383208868758, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
+      propertyPath: OnOpened.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
-    - target: {fileID: 8898701153809615103, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
+    - target: {fileID: 7587944383208868758, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
+      propertyPath: OnOpened.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: DoAction
       objectReference: {fileID: 0}
-    - target: {fileID: 8898701153809615103, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
+    - target: {fileID: 7587944383208868758, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
+      propertyPath: OnOpened.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: ECDA.VRTutorialKit.ToggleAction, ecda.vrtoolkit
       objectReference: {fileID: 0}
-    - target: {fileID: 8898701153809615103, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_BoolArgument
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8898701153809615103, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 9043112472906773213, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: distance
-      value: -0.006
-      objectReference: {fileID: 0}
-    - target: {fileID: 9043112472906773213, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: duration
-      value: 0.2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9043112472906773213, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.size
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9043112472906773213, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9043112472906773213, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[1].m_Target
-      value: 
-      objectReference: {fileID: 4437814762174657868}
-    - target: {fileID: 9043112472906773213, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 9043112472906773213, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: DoAction
-      objectReference: {fileID: 0}
-    - target: {fileID: 9043112472906773213, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
-      value: ECDA.VRTutorialKit.ToggleAction, ecda.vrtoolkit
-      objectReference: {fileID: 0}
-    - target: {fileID: 9043112472906773213, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
-      propertyPath: onAction.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+    - target: {fileID: 7587944383208868758, guid: 7d60f582b1fd9cb4f86165e150daedd7, type: 3}
+      propertyPath: OnOpened.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     m_RemovedComponents:
